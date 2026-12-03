@@ -209,6 +209,57 @@ https://github.com/lfreleng-actions/.github
   decides which. See
   [#4](https://github.com/vvalderrv/inventory-agent/issues/4).
 
+### 9. Rules for the branch `main`
+
+Decided 2026-12-03. Tracked in
+[#44](https://github.com/vvalderrv/inventory-agent/issues/44).
+
+Requirement from the owner: the rules for `main` align with the rules
+that `lfreleng-actions` uses.
+
+What `lfreleng-actions` uses, checked with the GitHub API on the
+default branch of `lfreleng-actions/.github`:
+
+- The branch cannot be deleted. Force pushes are blocked.
+- Commits must be signed.
+- A pull request is required. Merge method: `merge` only. One
+  approval, from a named team, and not from the last person to push.
+  Stale reviews are dismissed on push. Review threads must be
+  resolved.
+- The `DCO` check must pass. It comes from the DCO GitHub App.
+- Copilot reviews every push.
+- Two scans must pass: `aislop` and `zizmor`.
+- Nobody can bypass the rules.
+
+Sources: `gh api repos/lfreleng-actions/.github/rules/branches/main`
+and `gh api repos/lfreleng-actions/.github/rulesets/<id>`
+
+What is set here, in the ruleset "Base Protections" (id 28692159):
+
+- The branch cannot be deleted. Force pushes are blocked.
+- Commits must be signed.
+- A pull request is required. Merge method: `merge` only. Stale
+  reviews are dismissed on push. Review threads must be resolved.
+- Nobody can bypass the rules.
+
+One difference, chosen by the owner: zero approvals are required, not
+one. This repository has one maintainer, and "GitHub blocks
+self-approval". A Copilot review does not count as an approval. Raise
+the number to one when a second person joins.
+Sources:
+https://github.com/lfreleng-actions/.github/blob/main/AGENTS.md
+section 10.4, and
+https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets
+
+Not set yet:
+
+- The `DCO` check. It needs the DCO GitHub App on this repository.
+- The `aislop` and `zizmor` scans. They need workflows first:
+  [#6](https://github.com/vvalderrv/inventory-agent/issues/6) and
+  [#37](https://github.com/vvalderrv/inventory-agent/issues/37).
+- The Copilot review on every push. Not checked: whether this rule is
+  offered for this repository.
+
 ## Work items
 
 Every task is an issue:

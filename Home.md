@@ -34,7 +34,7 @@ Done:
 
 - Planning is finished:
   [#34](https://github.com/vvalderrv/inventory-agent/issues/34).
-  Eight decisions are recorded on the planning page.
+  Nine decisions are recorded on the planning page.
 - The working rules are set:
   [#33](https://github.com/vvalderrv/inventory-agent/issues/33).
 - Every task found so far has an issue.
@@ -58,13 +58,21 @@ Done:
 
 In progress:
 
+- [#44](https://github.com/vvalderrv/inventory-agent/issues/44): the
+  branch `main` is protected since 2026-12-03, by the ruleset "Base
+  Protections". It follows the rules that `lfreleng-actions` uses,
+  with one difference: zero approvals, because there is one
+  maintainer. See decision 9 on the planning page. Three rules are
+  not set yet: the `DCO` check, the `aislop` and `zizmor` scans, and
+  the Copilot review on every push.
+
 - [#4](https://github.com/vvalderrv/inventory-agent/issues/4): set up
   the code repository. One part is left: `SECURITY.md`. It waits on
   the owner's choice of a contact.
 
 Next, in the suggested order:
 
-1. Protect the branch `main`, #44. It is not protected today.
+1. Finish #44: the `DCO` check, and the Copilot review rule.
 2. Add secret detection, #45. Then #51, and the rest of #4.
 3. The rest of the repository setup: #5, #6, #37, and the review
    follow-ups #46, #47, #48 and #49.
@@ -76,7 +84,7 @@ Next, in the suggested order:
 
 - Check the wiki edit setting. See
   [#56](https://github.com/vvalderrv/inventory-agent/issues/56).
-- The rules for the branch `main`. See
+- Whether to install the DCO GitHub App. See
   [#44](https://github.com/vvalderrv/inventory-agent/issues/44).
 - Whether to pin the outside agent guidelines. See
   [#46](https://github.com/vvalderrv/inventory-agent/issues/46).
