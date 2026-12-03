@@ -281,6 +281,31 @@ What was checked:
 - Private vulnerability reporting is disabled on this repository
   today. Source: the GitHub API.
 
+### 11. Go version: 1.27
+
+Decided 2026-12-03. Tracked in
+[#5](https://github.com/vvalderrv/inventory-agent/issues/5).
+
+The project builds with Go 1.27, the newest supported release. It is
+a new project with no old code, so it starts on the release with the
+most support time left.
+
+What was checked:
+
+- Stable Go releases on 2026-12-03: go1.27.4 and go1.26.11.
+  Source: https://go.dev/dl/?mode=json
+- "Each major Go release is supported until there are two newer major
+  releases." So Go 1.25 is no longer supported.
+  Source: https://go.dev/doc/devel/release
+- The `lfreleng-actions` Go actions read the Go version from `go.mod`
+  by default. Its sample Go project uses Go 1.26.
+  Sources: the `action.yaml` of `go-build-action`, and
+  https://github.com/lfreleng-actions/test-go-project/blob/main/go.mod
+- The golangci-lint changelog lists "go1.27 support".
+  Source: https://github.com/golangci/golangci-lint/blob/main/CHANGELOG.md
+
+Not checked: govulncheck, gosec and staticcheck against Go 1.27.
+
 ## Work items
 
 Every task is an issue:

@@ -34,7 +34,7 @@ Done:
 
 - Planning is finished:
   [#34](https://github.com/vvalderrv/inventory-agent/issues/34).
-  Ten decisions are recorded on the planning page.
+  Eleven decisions are recorded on the planning page.
 - The working rules are set:
   [#33](https://github.com/vvalderrv/inventory-agent/issues/33).
 - Every task found so far has an issue.
@@ -77,11 +77,15 @@ Done:
 
 In progress:
 
-- Nothing. No issue is labeled `in progress`.
+- [#5](https://github.com/vvalderrv/inventory-agent/issues/5): the Go
+  project skeleton and the Go checks. The Go version is decided:
+  1.27. See decision 11 on the planning page. Not started: the code.
+  The owner's machine has Go 1.25.9, so it needs a newer Go first.
+  #51 is done in the same pull request.
 
 Next, in the suggested order:
 
-1. The Go project skeleton and the Go checks, #5. Do #51 with it.
+1. Finish #5, with #51.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -91,6 +95,9 @@ Next, in the suggested order:
 5. The agent work, #13 to #20, and the server work, #21 to #26.
 
 ## Waiting on the owner
+
+- How to get Go 1.27 on the owner's machine. See
+  [#5](https://github.com/vvalderrv/inventory-agent/issues/5).
 
 - Check the wiki edit setting. See
   [#56](https://github.com/vvalderrv/inventory-agent/issues/56).
