@@ -65,14 +65,24 @@ Done:
 
 In progress:
 
+- [#45](https://github.com/vvalderrv/inventory-agent/issues/45): add
+  secret detection. Pull request
+  [#59](https://github.com/vvalderrv/inventory-agent/pull/59) is open.
+  It adds the `gitleaks` and `detect-private-key` hooks. The hooks
+  pass, the AI slop gate is clean, and the Copilot review of the head
+  commit, de02a25, is clean. That review started by itself, so the
+  Copilot rule on `main` works. The pull request waits for the owner
+  to merge it.
+
 - [#4](https://github.com/vvalderrv/inventory-agent/issues/4): set up
   the code repository. One part is left: `SECURITY.md`. It waits on
   the owner's choice of a contact.
 
 Next, in the suggested order:
 
-1. Add secret detection, #45. On that pull request, check that a
-   Copilot review starts by itself. Then #51, and the rest of #4.
+1. The owner merges pull request #59. Then finish #45: the owner
+   decides on secret scanning for non-provider patterns. Then #51,
+   and the rest of #4.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #5, #6, #37, and the review
@@ -82,6 +92,12 @@ Next, in the suggested order:
 5. The agent work, #13 to #20, and the server work, #21 to #26.
 
 ## Waiting on the owner
+
+- Review and merge pull request
+  [#59](https://github.com/vvalderrv/inventory-agent/pull/59).
+- Whether to enable secret scanning for non-provider patterns on
+  GitHub. See
+  [#45](https://github.com/vvalderrv/inventory-agent/issues/45).
 
 - Check the wiki edit setting. See
   [#56](https://github.com/vvalderrv/inventory-agent/issues/56).

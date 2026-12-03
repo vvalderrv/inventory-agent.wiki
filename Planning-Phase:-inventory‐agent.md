@@ -240,8 +240,8 @@ What is set here, in the ruleset "Base Protections" (id 28692159):
 - Commits must be signed.
 - A pull request is required. Merge method: `merge` only. Stale
   reviews are dismissed on push. Review threads must be resolved.
-- Copilot reviews every push, and draft pull requests too. Not checked
-  yet: that a review starts by itself on the next pull request.
+- Copilot reviews every push, and draft pull requests too. Checked on
+  pull request #59: a review started by itself, with no request.
 - Nobody can bypass the rules.
 
 One difference, chosen by the owner: zero approvals are required, not
