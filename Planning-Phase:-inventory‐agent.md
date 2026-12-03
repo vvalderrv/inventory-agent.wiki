@@ -235,6 +235,11 @@ From the review of pull request #41:
 [#50](https://github.com/vvalderrv/inventory-agent/issues/50),
 [#51](https://github.com/vvalderrv/inventory-agent/issues/51)
 
+From the second review of pull request #41:
+[#53](https://github.com/vvalderrv/inventory-agent/issues/53),
+[#54](https://github.com/vvalderrv/inventory-agent/issues/54),
+[#55](https://github.com/vvalderrv/inventory-agent/issues/55)
+
 Design choices:
 [#8](https://github.com/vvalderrv/inventory-agent/issues/8),
 [#9](https://github.com/vvalderrv/inventory-agent/issues/9),

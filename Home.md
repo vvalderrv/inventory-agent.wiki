@@ -49,6 +49,9 @@ Done:
   [#42](https://github.com/vvalderrv/inventory-agent/issues/42). All
   ten findings are valid. Nine have new issues, #43 to #51. One was
   already tracked in #5.
+- The owner's second review of pull request #41 was checked:
+  [#52](https://github.com/vvalderrv/inventory-agent/issues/52). All
+  three findings are valid. They have new issues, #53 to #55.
 
 In progress:
 
@@ -62,13 +65,17 @@ In progress:
   approval: trust boundaries for agents,
   [#43](https://github.com/vvalderrv/inventory-agent/issues/43). That
   section is now in `AGENTS.md` on the branch. The Copilot review of
-  the new head commit, e6af104, is clean. The pull request waits for
-  the owner to read the section and merge it.
+  the new head commit, e6af104, is clean. The owner's second review
+  asks for one more change before the merge: say that the outside
+  guidelines do not give permission to act,
+  [#53](https://github.com/vvalderrv/inventory-agent/issues/53). Two
+  more wording changes are optional: #54 and #55.
   `SECURITY.md` is still to do.
 
 Next, in the suggested order:
 
-1. The owner merges pull request #41. That settles #39, #40 and #43.
+1. Settle #53 for pull request #41, and decide on #54 and #55. Then
+   the owner merges #41. That settles #39, #40 and #43.
    Then #51, and the rest of #4.
 2. Protect the branch `main`, #44, and add secret detection, #45.
 3. The rest of the repository setup: #5, #6, #37, and the review
@@ -79,6 +86,8 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
+- Whether #53, #54 and #55 go into pull request #41 or into a later
+  pull request.
 - Read the "Trust boundaries" section in `AGENTS.md`, and check the
   wiki edit setting. See
   [#43](https://github.com/vvalderrv/inventory-agent/issues/43).
