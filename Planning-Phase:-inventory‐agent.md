@@ -205,9 +205,7 @@ https://github.com/lfreleng-actions/.github
   [#40](https://github.com/vvalderrv/inventory-agent/issues/40).
 - Gap: the model has Python checks and no Go checks. See
   [#5](https://github.com/vvalderrv/inventory-agent/issues/5).
-- Open: `SECURITY.md` needs a contact for private reports. The owner
-  decides which. See
-  [#4](https://github.com/vvalderrv/inventory-agent/issues/4).
+- `SECURITY.md` is deferred. See decision 10.
 
 ### 9. Rules for the branch `main`
 
@@ -263,6 +261,26 @@ Not set yet:
   [#6](https://github.com/vvalderrv/inventory-agent/issues/6) and
   [#37](https://github.com/vvalderrv/inventory-agent/issues/37).
 
+### 10. Security reports: GitHub private vulnerability reporting
+
+Decided 2026-12-03. Tracked in
+[#60](https://github.com/vvalderrv/inventory-agent/issues/60).
+
+- People report a security problem through GitHub's private
+  vulnerability reporting.
+- It is turned on when the project is ready for consumers. Today only
+  the owner works on the project.
+- `SECURITY.md` is written at the same time. A file that points to a
+  feature that is turned off would mislead people.
+
+What was checked:
+
+- The `SECURITY.md` of `lfreleng-actions/.github` names GitHub private
+  vulnerability reporting as the preferred way to report.
+  Source: https://github.com/lfreleng-actions/.github/blob/main/SECURITY.md
+- Private vulnerability reporting is disabled on this repository
+  today. Source: the GitHub API.
+
 ## Work items
 
 Every task is an issue:
@@ -278,8 +296,7 @@ Repository setup:
 [#39](https://github.com/vvalderrv/inventory-agent/issues/39),
 [#40](https://github.com/vvalderrv/inventory-agent/issues/40),
 [#56](https://github.com/vvalderrv/inventory-agent/issues/56),
-[#57](https://github.com/vvalderrv/inventory-agent/issues/57),
-[#58](https://github.com/vvalderrv/inventory-agent/issues/58)
+[#57](https://github.com/vvalderrv/inventory-agent/issues/57)
 
 From the review of pull request #41:
 [#43](https://github.com/vvalderrv/inventory-agent/issues/43),
@@ -333,4 +350,6 @@ Future:
 [#29](https://github.com/vvalderrv/inventory-agent/issues/29),
 [#30](https://github.com/vvalderrv/inventory-agent/issues/30),
 [#31](https://github.com/vvalderrv/inventory-agent/issues/31),
-[#32](https://github.com/vvalderrv/inventory-agent/issues/32)
+[#32](https://github.com/vvalderrv/inventory-agent/issues/32),
+[#58](https://github.com/vvalderrv/inventory-agent/issues/58),
+[#60](https://github.com/vvalderrv/inventory-agent/issues/60)

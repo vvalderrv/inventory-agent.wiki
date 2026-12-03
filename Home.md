@@ -34,7 +34,7 @@ Done:
 
 - Planning is finished:
   [#34](https://github.com/vvalderrv/inventory-agent/issues/34).
-  Nine decisions are recorded on the planning page.
+  Ten decisions are recorded on the planning page.
 - The working rules are set:
   [#33](https://github.com/vvalderrv/inventory-agent/issues/33).
 - Every task found so far has an issue.
@@ -69,18 +69,22 @@ Done:
   hooks `gitleaks` and `detect-private-key` refuse a commit that
   holds a secret.
 
+- The basic repository setup is finished:
+  [#4](https://github.com/vvalderrv/inventory-agent/issues/4).
+  `SECURITY.md` is deferred until the project is ready for consumers:
+  [#60](https://github.com/vvalderrv/inventory-agent/issues/60). See
+  decision 10 on the planning page.
+
 In progress:
 
-- [#4](https://github.com/vvalderrv/inventory-agent/issues/4): set up
-  the code repository. One part is left: `SECURITY.md`. It waits on
-  the owner's choice of a contact.
+- Nothing. No issue is labeled `in progress`.
 
 Next, in the suggested order:
 
-1. The rest of #4: `SECURITY.md`. Then #51.
+1. The Go project skeleton and the Go checks, #5. Do #51 with it.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
-3. The rest of the repository setup: #5, #6, #37, and the review
+3. The rest of the repository setup: #6, #37, and the review
    follow-ups #46, #47, #48 and #49.
 4. The design choices, #8 to #12. Each needs research and a recorded
    decision.
@@ -95,8 +99,6 @@ Next, in the suggested order:
   [#57](https://github.com/vvalderrv/inventory-agent/issues/57).
 - Whether to pin the outside agent guidelines. See
   [#46](https://github.com/vvalderrv/inventory-agent/issues/46).
-- Which contact to list in `SECURITY.md`. See
-  [#4](https://github.com/vvalderrv/inventory-agent/issues/4).
 - How to install the `aislop` tool. See
   [#37](https://github.com/vvalderrv/inventory-agent/issues/37).
 
