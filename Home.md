@@ -42,6 +42,9 @@ Done:
 - Every task found so far has an issue.
 - The code repository has its first commit on `main`: the license,
   `REUSE.toml` and `README.md`.
+- The repository was started again from a clean state on 2026-12-03:
+  [#36](https://github.com/vvalderrv/inventory-agent/issues/36). The
+  issues kept their numbers. This wiki was restored.
 
 In progress:
 
@@ -53,9 +56,6 @@ In progress:
   It adds the commit and hook settings, `AGENTS.md` and `llms.txt`.
   Its checks pass and its Copilot review is clean. It waits for the
   owner to review and merge it. `SECURITY.md` is still to do.
-- [#36](https://github.com/vvalderrv/inventory-agent/issues/36): the
-  repository was started again from a clean state on 2026-12-03. The
-  issues kept their numbers.
 
 Next, in the suggested order:
 
