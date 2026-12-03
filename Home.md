@@ -61,21 +61,21 @@ In progress:
   up the code repository. Pull request
   [#41](https://github.com/vvalderrv/inventory-agent/pull/41) is open.
   It adds the commit and hook settings, `AGENTS.md` and `llms.txt`.
-  Its checks pass. The owner's review asked for one change before
-  approval: trust boundaries for agents,
-  [#43](https://github.com/vvalderrv/inventory-agent/issues/43). That
-  section is now in `AGENTS.md` on the branch. The Copilot review of
-  the new head commit, e6af104, is clean. The owner's second review
-  asks for one more change before the merge: say that the outside
-  guidelines do not give permission to act,
-  [#53](https://github.com/vvalderrv/inventory-agent/issues/53). Two
-  more wording changes are optional: #54 and #55.
+  Both of the owner's reviews are answered in `AGENTS.md`, in the
+  "Trust boundaries" section:
+  [#43](https://github.com/vvalderrv/inventory-agent/issues/43),
+  [#53](https://github.com/vvalderrv/inventory-agent/issues/53),
+  [#54](https://github.com/vvalderrv/inventory-agent/issues/54) and
+  [#55](https://github.com/vvalderrv/inventory-agent/issues/55). The
+  hooks pass, the AI slop gate is clean, and the Copilot review of the
+  head commit, a8a177a, is clean. The pull request waits for the owner
+  to merge it.
   `SECURITY.md` is still to do.
 
 Next, in the suggested order:
 
-1. Settle #53 for pull request #41, and decide on #54 and #55. Then
-   the owner merges #41. That settles #39, #40 and #43.
+1. The owner merges pull request #41. That settles #39, #40, #43,
+   #53, #54 and #55. After the merge, close those issues.
    Then #51, and the rest of #4.
 2. Protect the branch `main`, #44, and add secret detection, #45.
 3. The rest of the repository setup: #5, #6, #37, and the review
@@ -86,10 +86,7 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-- Whether #53, #54 and #55 go into pull request #41 or into a later
-  pull request.
-- Read the "Trust boundaries" section in `AGENTS.md`, and check the
-  wiki edit setting. See
+- Check the wiki edit setting. See
   [#43](https://github.com/vvalderrv/inventory-agent/issues/43).
 - Review and merge pull request
   [#41](https://github.com/vvalderrv/inventory-agent/pull/41).
