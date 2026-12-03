@@ -72,7 +72,8 @@ In progress:
 
 Next, in the suggested order:
 
-1. Finish #44: the `DCO` check, and the Copilot review rule.
+1. Finish #44: check the Copilot review rule. The `DCO` check is
+   deferred, #57.
 2. Add secret detection, #45. Then #51, and the rest of #4.
 3. The rest of the repository setup: #5, #6, #37, and the review
    follow-ups #46, #47, #48 and #49.
@@ -84,8 +85,9 @@ Next, in the suggested order:
 
 - Check the wiki edit setting. See
   [#56](https://github.com/vvalderrv/inventory-agent/issues/56).
-- Whether to install the DCO GitHub App. See
-  [#44](https://github.com/vvalderrv/inventory-agent/issues/44).
+- When to install the DCO GitHub App. The owner said on 2026-12-03
+  that it is not needed yet. See
+  [#57](https://github.com/vvalderrv/inventory-agent/issues/57).
 - Whether to pin the outside agent guidelines. See
   [#46](https://github.com/vvalderrv/inventory-agent/issues/46).
 - Which contact to list in `SECURITY.md`. See

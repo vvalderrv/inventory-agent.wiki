@@ -254,6 +254,8 @@ https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-
 Not set yet:
 
 - The `DCO` check. It needs the DCO GitHub App on this repository.
+  Deferred by the owner on 2026-12-03:
+  [#57](https://github.com/vvalderrv/inventory-agent/issues/57).
 - The `aislop` and `zizmor` scans. They need workflows first:
   [#6](https://github.com/vvalderrv/inventory-agent/issues/6) and
   [#37](https://github.com/vvalderrv/inventory-agent/issues/37).
@@ -274,7 +276,8 @@ Repository setup:
 [#37](https://github.com/vvalderrv/inventory-agent/issues/37),
 [#39](https://github.com/vvalderrv/inventory-agent/issues/39),
 [#40](https://github.com/vvalderrv/inventory-agent/issues/40),
-[#56](https://github.com/vvalderrv/inventory-agent/issues/56)
+[#56](https://github.com/vvalderrv/inventory-agent/issues/56),
+[#57](https://github.com/vvalderrv/inventory-agent/issues/57)
 
 From the review of pull request #41:
 [#43](https://github.com/vvalderrv/inventory-agent/issues/43),
