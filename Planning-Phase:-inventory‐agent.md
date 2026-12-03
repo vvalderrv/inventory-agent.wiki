@@ -240,12 +240,15 @@ What is set here, in the ruleset "Base Protections" (id 28692159):
 - Commits must be signed.
 - A pull request is required. Merge method: `merge` only. Stale
   reviews are dismissed on push. Review threads must be resolved.
+- Copilot reviews every push, and draft pull requests too. Not checked
+  yet: that a review starts by itself on the next pull request.
 - Nobody can bypass the rules.
 
 One difference, chosen by the owner: zero approvals are required, not
 one. This repository has one maintainer, and "GitHub blocks
 self-approval". A Copilot review does not count as an approval. Raise
-the number to one when a second person joins.
+the number to one when a second person joins:
+[#58](https://github.com/vvalderrv/inventory-agent/issues/58).
 Sources:
 https://github.com/lfreleng-actions/.github/blob/main/AGENTS.md
 section 10.4, and
@@ -259,8 +262,6 @@ Not set yet:
 - The `aislop` and `zizmor` scans. They need workflows first:
   [#6](https://github.com/vvalderrv/inventory-agent/issues/6) and
   [#37](https://github.com/vvalderrv/inventory-agent/issues/37).
-- The Copilot review on every push. Not checked: whether this rule is
-  offered for this repository.
 
 ## Work items
 
@@ -277,7 +278,8 @@ Repository setup:
 [#39](https://github.com/vvalderrv/inventory-agent/issues/39),
 [#40](https://github.com/vvalderrv/inventory-agent/issues/40),
 [#56](https://github.com/vvalderrv/inventory-agent/issues/56),
-[#57](https://github.com/vvalderrv/inventory-agent/issues/57)
+[#57](https://github.com/vvalderrv/inventory-agent/issues/57),
+[#58](https://github.com/vvalderrv/inventory-agent/issues/58)
 
 From the review of pull request #41:
 [#43](https://github.com/vvalderrv/inventory-agent/issues/43),

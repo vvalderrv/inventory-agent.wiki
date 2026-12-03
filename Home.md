@@ -55,16 +55,15 @@ Done:
 - The owner's second review of pull request #41 was checked:
   [#52](https://github.com/vvalderrv/inventory-agent/issues/52). All
   three findings are valid. They have new issues, #53 to #55.
+- The branch `main` is protected since 2026-12-03, by the ruleset
+  "Base Protections":
+  [#44](https://github.com/vvalderrv/inventory-agent/issues/44). It
+  follows the rules that `lfreleng-actions` uses, with one difference:
+  zero approvals, because there is one maintainer. See decision 9 on
+  the planning page. A direct push to `main` is refused. Every change
+  goes through a pull request.
 
 In progress:
-
-- [#44](https://github.com/vvalderrv/inventory-agent/issues/44): the
-  branch `main` is protected since 2026-12-03, by the ruleset "Base
-  Protections". It follows the rules that `lfreleng-actions` uses,
-  with one difference: zero approvals, because there is one
-  maintainer. See decision 9 on the planning page. Three rules are
-  not set yet: the `DCO` check, the `aislop` and `zizmor` scans, and
-  the Copilot review on every push.
 
 - [#4](https://github.com/vvalderrv/inventory-agent/issues/4): set up
   the code repository. One part is left: `SECURITY.md`. It waits on
@@ -72,9 +71,10 @@ In progress:
 
 Next, in the suggested order:
 
-1. Finish #44: check the Copilot review rule. The `DCO` check is
-   deferred, #57.
-2. Add secret detection, #45. Then #51, and the rest of #4.
+1. Add secret detection, #45. On that pull request, check that a
+   Copilot review starts by itself. Then #51, and the rest of #4.
+2. The rules for `main` that are not set yet: the scans, with #6 and
+   #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #5, #6, #37, and the review
    follow-ups #46, #47, #48 and #49.
 4. The design choices, #8 to #12. Each needs research and a recorded
