@@ -1,0 +1,263 @@
+Planning Phase: Inventory Agent
+
+This page is the record of the plan: the goal, the requirements, the
+working rules, the scope, and every decision with its sources.
+
+For where the project stands today and what to do next, see the
+[Home page](https://github.com/vvalderrv/inventory-agent/wiki).
+
+## Goal
+
+Keep an inventory of hosts up to date without manual work. An agent
+runs on each host and reports to a central server.
+
+## Requirements
+
+- The agent is lightweight. It uses few resources on the host.
+- Scale: about 100 hosts to start. It must scale for other users.
+- Security first: every security choice names the standard it
+  follows, and the source is checked before it is written down.
+- The project is open source, for anyone to use.
+
+## Working rules
+
+Tracked in [#33](https://github.com/vvalderrv/inventory-agent/issues/33)
+and [#35](https://github.com/vvalderrv/inventory-agent/issues/35).
+
+1. When we find an actionable task, we create an issue for it.
+2. Before any action, an issue for it must be open. If there is none,
+   create it first.
+3. Every issue has labels:
+   - an area: `setup`, `design`, `agent`, `server` or `documentation`
+   - `future` if it is not in the first version
+4. The status of an issue is kept up to date:
+   - add `in progress` when work starts
+   - add `blocked` when work is stuck, with a comment that says why
+   - comment with what was done
+   - close the issue when it is done
+5. Only checked facts. Every claim is checked against a source, and
+   the source is named. A judgement is labeled as a judgement. If
+   something cannot be checked, say so. No guessing.
+6. Every decision is recorded on this page, with its sources.
+7. At the end of every work session, update "Current status" on the
+   Home page.
+
+## Scope
+
+### First version
+
+- Host state: up or down.
+- OS name and version.
+- TLS certificates, from two places:
+  - certificate files stored on the host
+  - certificates the host serves on its network ports
+- For each certificate:
+  - type: self-signed or issued by an authority (priority)
+  - type: wildcard or one name only
+  - type: server, client or authority (CA) certificate
+  - key type and size
+  - signature algorithm
+  - expiration date
+
+The Go standard library reads the expiration date, key type, public
+key, signature algorithm, issuer, names, and the CA and usage flags.
+Source: https://pkg.go.dev/crypto/x509
+
+### Later
+
+- Installed packages.
+- Running services.
+
+## Decisions
+
+### 1. Platform: Linux first
+
+Windows and macOS may come later.
+
+### 2. Language: Go
+
+Decided 2026-12-03. Reasons, each checked against a source:
+
+- 8 of 12 open source agents checked on GitHub are mostly Go:
+  Datadog Agent, Telegraf, node_exporter, OpenTelemetry Collector,
+  Beats, Alloy, Amazon SSM Agent, Fleet.
+- The Go standard library includes TLS, X.509, HTTP and JSON.
+  Source: https://pkg.go.dev/std
+- Go builds statically linked binaries by default.
+  Source: https://go.dev/doc/faq
+- CISA lists Go as a memory safe language.
+  Source: https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps
+
+Trade-off: Rust blocks data races at build time. Go finds them
+with its race detector during tests.
+Source: https://go.dev/doc/security/best-practices
+
+### 3. Reporting: push
+
+Decided 2026-12-03. The agent calls out to a central server. The
+server does not call the agent.
+
+Reasons, each checked against a source:
+
+- "Each service added to a host increases the risk of compromise for
+  that host because each service is another possible avenue of access
+  for an attacker." Pull needs a listening service on every host.
+  Source: NIST SP 800-123, section 4.2.1
+  https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf
+- "Deny by default policies should be used for incoming TCP and UDP
+  traffic."
+  Source: NIST SP 800-41 Rev. 1
+  https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf
+- Datadog Agent: "Traffic is always initiated by the Agent to Datadog.
+  No sessions are ever initiated from Datadog back to the Agent."
+  Source: https://docs.datadoghq.com/agent/configuration/network/
+- AWS Session Manager "helps you improve your security posture by
+  letting you close these inbound ports".
+  Source: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+- osquery reports to `https://` endpoints and enrolls each node with a
+  secret.
+  Source: https://osquery.readthedocs.io/en/stable/deployment/remote/
+- GLPI Agent communicates directly with a GLPI server.
+  Source: https://github.com/glpi-project/glpi-agent
+
+Requirement that follows: all traffic between agent and server is
+encrypted, and identity is checked before any data is accepted.
+"All communication is secured regardless of network location." "All
+resource authentication and authorization are dynamic and strictly
+enforced before access is allowed."
+Source: NIST SP 800-207, tenets 2 and 6
+https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf
+
+Not proven: no source was found that measures the load on hosts for
+push against pull.
+
+### 4. Storage: swappable
+
+Decided 2026-12-03. Storage is a part that can be swapped. SQL
+databases come first. Other database types can be added later as
+plug-ins.
+
+The Go standard library "provides a generic interface around SQL (or
+SQL-like) databases" and is used with a driver for each database.
+Source: https://pkg.go.dev/database/sql
+
+### 5. First interface: a web page
+
+Decided 2026-12-03. The first version shows the inventory on a web
+page. This keeps the first version small.
+
+Future items:
+
+- A read API: [#1](https://github.com/vvalderrv/inventory-agent/issues/1)
+- A command line tool: [#2](https://github.com/vvalderrv/inventory-agent/issues/2)
+- Alerts: [#3](https://github.com/vvalderrv/inventory-agent/issues/3)
+
+### 6. License: Apache-2.0
+
+Decided 2026-12-03.
+
+Software with no license "generally means you have no permission from
+the creators of the software to use, modify, or share the software".
+Source: https://choosealicense.com/no-permission/
+
+### 7. Copyright line
+
+Decided 2026-12-03. Every new file carries:
+
+```
+SPDX-FileCopyrightText: 2026 The inventory-agent Authors
+SPDX-License-Identifier: Apache-2.0
+```
+
+What was checked:
+
+- "Copyright notice is optional for works published on or after
+  March 1, 1989". So the law does not require a notice.
+  Source: US Copyright Office, Circular 3
+  https://www.copyright.gov/circs/circ03.pdf
+- The REUSE tool does require one. "The comment header MUST contain
+  one or more Copyright Notices". "The Copyright Notice MUST contain
+  the name of the copyright holder." The model repository uses REUSE.
+  Source: https://reuse.software/spec-3.3/
+- A group name is an accepted form for the holder. The REUSE FAQ
+  gives this example: "SPDX-FileCopyrightText: Contributors to Example
+  Project".
+  Source: https://reuse.software/faq/
+
+There is no single standard. This line fits these sources.
+
+### 8. Repository model: lfreleng-actions/.github
+
+Decided 2026-12-03. The repository setup follows
+https://github.com/lfreleng-actions/.github
+
+- Every commit is signed and carries a sign-off.
+- This project writes its own files. They apply the model's settings.
+  Files are not copied from other repositories.
+- Workflows use an action from `lfreleng-actions` wherever one fits
+  the job. The catalogue:
+  https://github.com/lfreleng-actions/.github/blob/main/profile/README.md
+- `AGENTS.md` uses the model's repository stub template, tailored to
+  this project:
+  [#39](https://github.com/vvalderrv/inventory-agent/issues/39).
+- `llms.txt` uses the model's file as the template, in the format from
+  https://llmstxt.org/ :
+  [#40](https://github.com/vvalderrv/inventory-agent/issues/40).
+- Gap: the model has Python checks and no Go checks. See
+  [#5](https://github.com/vvalderrv/inventory-agent/issues/5).
+- Open: `SECURITY.md` needs a contact for private reports. The owner
+  decides which. See
+  [#4](https://github.com/vvalderrv/inventory-agent/issues/4).
+
+## Work items
+
+Every task is an issue:
+https://github.com/vvalderrv/inventory-agent/issues
+
+Repository setup:
+[#4](https://github.com/vvalderrv/inventory-agent/issues/4),
+[#5](https://github.com/vvalderrv/inventory-agent/issues/5),
+[#6](https://github.com/vvalderrv/inventory-agent/issues/6),
+[#7](https://github.com/vvalderrv/inventory-agent/issues/7),
+[#36](https://github.com/vvalderrv/inventory-agent/issues/36),
+[#37](https://github.com/vvalderrv/inventory-agent/issues/37),
+[#39](https://github.com/vvalderrv/inventory-agent/issues/39),
+[#40](https://github.com/vvalderrv/inventory-agent/issues/40)
+
+Design choices:
+[#8](https://github.com/vvalderrv/inventory-agent/issues/8),
+[#9](https://github.com/vvalderrv/inventory-agent/issues/9),
+[#10](https://github.com/vvalderrv/inventory-agent/issues/10),
+[#11](https://github.com/vvalderrv/inventory-agent/issues/11),
+[#12](https://github.com/vvalderrv/inventory-agent/issues/12)
+
+Agent:
+[#13](https://github.com/vvalderrv/inventory-agent/issues/13),
+[#14](https://github.com/vvalderrv/inventory-agent/issues/14),
+[#15](https://github.com/vvalderrv/inventory-agent/issues/15),
+[#16](https://github.com/vvalderrv/inventory-agent/issues/16),
+[#17](https://github.com/vvalderrv/inventory-agent/issues/17),
+[#18](https://github.com/vvalderrv/inventory-agent/issues/18),
+[#19](https://github.com/vvalderrv/inventory-agent/issues/19),
+[#20](https://github.com/vvalderrv/inventory-agent/issues/20)
+
+Server:
+[#21](https://github.com/vvalderrv/inventory-agent/issues/21),
+[#22](https://github.com/vvalderrv/inventory-agent/issues/22),
+[#23](https://github.com/vvalderrv/inventory-agent/issues/23),
+[#24](https://github.com/vvalderrv/inventory-agent/issues/24),
+[#25](https://github.com/vvalderrv/inventory-agent/issues/25),
+[#26](https://github.com/vvalderrv/inventory-agent/issues/26)
+
+Guide and whole-path test:
+[#27](https://github.com/vvalderrv/inventory-agent/issues/27),
+[#28](https://github.com/vvalderrv/inventory-agent/issues/28)
+
+Future:
+[#1](https://github.com/vvalderrv/inventory-agent/issues/1),
+[#2](https://github.com/vvalderrv/inventory-agent/issues/2),
+[#3](https://github.com/vvalderrv/inventory-agent/issues/3),
+[#29](https://github.com/vvalderrv/inventory-agent/issues/29),
+[#30](https://github.com/vvalderrv/inventory-agent/issues/30),
+[#31](https://github.com/vvalderrv/inventory-agent/issues/31),
+[#32](https://github.com/vvalderrv/inventory-agent/issues/32)
