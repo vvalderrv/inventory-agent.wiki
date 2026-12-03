@@ -58,15 +58,18 @@ In progress:
   up the code repository. Pull request
   [#41](https://github.com/vvalderrv/inventory-agent/pull/41) is open.
   It adds the commit and hook settings, `AGENTS.md` and `llms.txt`.
-  Its checks pass and its Copilot review is clean. The owner's review
-  asks for one change before approval: trust boundaries for agents,
-  [#43](https://github.com/vvalderrv/inventory-agent/issues/43).
+  Its checks pass. The owner's review asked for one change before
+  approval: trust boundaries for agents,
+  [#43](https://github.com/vvalderrv/inventory-agent/issues/43). That
+  section is now in `AGENTS.md` on the branch. The Copilot review of
+  the new head commit, e6af104, is clean. The pull request waits for
+  the owner to read the section and merge it.
   `SECURITY.md` is still to do.
 
 Next, in the suggested order:
 
-1. Settle the review findings for pull request #41: #43 first, then
-   #50 and #51. Then finish #4, #39 and #40.
+1. The owner merges pull request #41. That settles #39, #40 and #43.
+   Then #51, and the rest of #4.
 2. Protect the branch `main`, #44, and add secret detection, #45.
 3. The rest of the repository setup: #5, #6, #37, and the review
    follow-ups #46, #47, #48 and #49.
@@ -76,8 +79,8 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-- Whether the trust boundaries go into pull request #41 or into a
-  later pull request. See
+- Read the "Trust boundaries" section in `AGENTS.md`, and check the
+  wiki edit setting. See
   [#43](https://github.com/vvalderrv/inventory-agent/issues/43).
 - Review and merge pull request
   [#41](https://github.com/vvalderrv/inventory-agent/pull/41).
