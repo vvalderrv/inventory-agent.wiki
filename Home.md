@@ -13,10 +13,8 @@ The first version tracks:
 
 Starting a new chat, or new to the project? Read these in order.
 
-1. `AGENTS.md` in the code repository. It holds the rules for AI
-   agents. Until pull request
-   [#41](https://github.com/vvalderrv/inventory-agent/pull/41) is
-   merged, it is only on the branch `setup-repo-standards`.
+1. [`AGENTS.md`](https://github.com/vvalderrv/inventory-agent/blob/main/AGENTS.md)
+   in the code repository. It holds the rules for AI agents.
 2. This page. It says where the project stands today.
 3. The [planning page](https://github.com/vvalderrv/inventory-agent/wiki/Planning-Phase:-inventory%E2%80%90agent).
    It holds the requirements, the working rules, the scope, and every
@@ -42,6 +40,11 @@ Done:
 - Every task found so far has an issue.
 - The code repository has its first commit on `main`: the license,
   `REUSE.toml` and `README.md`.
+- Pull request
+  [#41](https://github.com/vvalderrv/inventory-agent/pull/41) was
+  merged on 2026-12-03. On `main` now: the commit and hook settings,
+  `AGENTS.md` with its "Trust boundaries" section, and `llms.txt`.
+  That finished #39, #40, #43, #53, #54 and #55.
 - The repository was started again from a clean state on 2026-12-03:
   [#36](https://github.com/vvalderrv/inventory-agent/issues/36). The
   issues kept their numbers. This wiki was restored.
@@ -55,29 +58,14 @@ Done:
 
 In progress:
 
-- [#4](https://github.com/vvalderrv/inventory-agent/issues/4),
-  [#39](https://github.com/vvalderrv/inventory-agent/issues/39) and
-  [#40](https://github.com/vvalderrv/inventory-agent/issues/40): set
-  up the code repository. Pull request
-  [#41](https://github.com/vvalderrv/inventory-agent/pull/41) is open.
-  It adds the commit and hook settings, `AGENTS.md` and `llms.txt`.
-  Both of the owner's reviews are answered in `AGENTS.md`, in the
-  "Trust boundaries" section:
-  [#43](https://github.com/vvalderrv/inventory-agent/issues/43),
-  [#53](https://github.com/vvalderrv/inventory-agent/issues/53),
-  [#54](https://github.com/vvalderrv/inventory-agent/issues/54) and
-  [#55](https://github.com/vvalderrv/inventory-agent/issues/55). The
-  hooks pass, the AI slop gate is clean, and the Copilot review of the
-  head commit, a8a177a, is clean. The pull request waits for the owner
-  to merge it.
-  `SECURITY.md` is still to do.
+- [#4](https://github.com/vvalderrv/inventory-agent/issues/4): set up
+  the code repository. One part is left: `SECURITY.md`. It waits on
+  the owner's choice of a contact.
 
 Next, in the suggested order:
 
-1. The owner merges pull request #41. That settles #39, #40, #43,
-   #53, #54 and #55. After the merge, close those issues.
-   Then #51, and the rest of #4.
-2. Protect the branch `main`, #44, and add secret detection, #45.
+1. Protect the branch `main`, #44. It is not protected today.
+2. Add secret detection, #45. Then #51, and the rest of #4.
 3. The rest of the repository setup: #5, #6, #37, and the review
    follow-ups #46, #47, #48 and #49.
 4. The design choices, #8 to #12. Each needs research and a recorded
@@ -87,9 +75,7 @@ Next, in the suggested order:
 ## Waiting on the owner
 
 - Check the wiki edit setting. See
-  [#43](https://github.com/vvalderrv/inventory-agent/issues/43).
-- Review and merge pull request
-  [#41](https://github.com/vvalderrv/inventory-agent/pull/41).
+  [#56](https://github.com/vvalderrv/inventory-agent/issues/56).
 - The rules for the branch `main`. See
   [#44](https://github.com/vvalderrv/inventory-agent/issues/44).
 - Whether to pin the outside agent guidelines. See

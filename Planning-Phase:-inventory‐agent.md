@@ -222,7 +222,8 @@ Repository setup:
 [#36](https://github.com/vvalderrv/inventory-agent/issues/36),
 [#37](https://github.com/vvalderrv/inventory-agent/issues/37),
 [#39](https://github.com/vvalderrv/inventory-agent/issues/39),
-[#40](https://github.com/vvalderrv/inventory-agent/issues/40)
+[#40](https://github.com/vvalderrv/inventory-agent/issues/40),
+[#56](https://github.com/vvalderrv/inventory-agent/issues/56)
 
 From the review of pull request #41:
 [#43](https://github.com/vvalderrv/inventory-agent/issues/43),
