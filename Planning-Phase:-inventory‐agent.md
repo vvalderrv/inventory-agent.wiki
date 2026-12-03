@@ -224,6 +224,17 @@ Repository setup:
 [#39](https://github.com/vvalderrv/inventory-agent/issues/39),
 [#40](https://github.com/vvalderrv/inventory-agent/issues/40)
 
+From the review of pull request #41:
+[#43](https://github.com/vvalderrv/inventory-agent/issues/43),
+[#44](https://github.com/vvalderrv/inventory-agent/issues/44),
+[#45](https://github.com/vvalderrv/inventory-agent/issues/45),
+[#46](https://github.com/vvalderrv/inventory-agent/issues/46),
+[#47](https://github.com/vvalderrv/inventory-agent/issues/47),
+[#48](https://github.com/vvalderrv/inventory-agent/issues/48),
+[#49](https://github.com/vvalderrv/inventory-agent/issues/49),
+[#50](https://github.com/vvalderrv/inventory-agent/issues/50),
+[#51](https://github.com/vvalderrv/inventory-agent/issues/51)
+
 Design choices:
 [#8](https://github.com/vvalderrv/inventory-agent/issues/8),
 [#9](https://github.com/vvalderrv/inventory-agent/issues/9),

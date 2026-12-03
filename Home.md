@@ -45,6 +45,10 @@ Done:
 - The repository was started again from a clean state on 2026-12-03:
   [#36](https://github.com/vvalderrv/inventory-agent/issues/36). The
   issues kept their numbers. This wiki was restored.
+- The owner's review of pull request #41 was checked:
+  [#42](https://github.com/vvalderrv/inventory-agent/issues/42). All
+  ten findings are valid. Nine have new issues, #43 to #51. One was
+  already tracked in #5.
 
 In progress:
 
@@ -54,21 +58,33 @@ In progress:
   up the code repository. Pull request
   [#41](https://github.com/vvalderrv/inventory-agent/pull/41) is open.
   It adds the commit and hook settings, `AGENTS.md` and `llms.txt`.
-  Its checks pass and its Copilot review is clean. It waits for the
-  owner to review and merge it. `SECURITY.md` is still to do.
+  Its checks pass and its Copilot review is clean. The owner's review
+  asks for one change before approval: trust boundaries for agents,
+  [#43](https://github.com/vvalderrv/inventory-agent/issues/43).
+  `SECURITY.md` is still to do.
 
 Next, in the suggested order:
 
-1. Finish #4, #39 and #40. Then #5, #6 and #37, the rest of the
-   repository setup.
-2. The design choices, #8 to #12. Each needs research and a recorded
+1. Settle the review findings for pull request #41: #43 first, then
+   #50 and #51. Then finish #4, #39 and #40.
+2. Protect the branch `main`, #44, and add secret detection, #45.
+3. The rest of the repository setup: #5, #6, #37, and the review
+   follow-ups #46, #47, #48 and #49.
+4. The design choices, #8 to #12. Each needs research and a recorded
    decision.
-3. The agent work, #13 to #20, and the server work, #21 to #26.
+5. The agent work, #13 to #20, and the server work, #21 to #26.
 
 ## Waiting on the owner
 
+- Whether the trust boundaries go into pull request #41 or into a
+  later pull request. See
+  [#43](https://github.com/vvalderrv/inventory-agent/issues/43).
 - Review and merge pull request
   [#41](https://github.com/vvalderrv/inventory-agent/pull/41).
+- The rules for the branch `main`. See
+  [#44](https://github.com/vvalderrv/inventory-agent/issues/44).
+- Whether to pin the outside agent guidelines. See
+  [#46](https://github.com/vvalderrv/inventory-agent/issues/46).
 - Which contact to list in `SECURITY.md`. See
   [#4](https://github.com/vvalderrv/inventory-agent/issues/4).
 - How to install the `aislop` tool. See
