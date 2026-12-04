@@ -28,7 +28,7 @@ are the record.
 
 ## Current status
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-04.
 
 Done:
 
@@ -74,27 +74,26 @@ Done:
   `SECURITY.md` is deferred until the project is ready for consumers:
   [#60](https://github.com/vvalderrv/inventory-agent/issues/60). See
   decision 10 on the planning page.
+- The first Go code is on `main` since 2026-12-04, from pull request
+  [#61](https://github.com/vvalderrv/inventory-agent/pull/61): one Go
+  module with two programs, `inventory-agent` and `inventory-server`,
+  the lint settings, and four Go hooks that run before each commit.
+  It builds with Go 1.27, see decision 11 on the planning page. That
+  finished [#51](https://github.com/vvalderrv/inventory-agent/issues/51).
 
 In progress:
 
-- [#5](https://github.com/vvalderrv/inventory-agent/issues/5) and
-  [#51](https://github.com/vvalderrv/inventory-agent/issues/51): the
-  Go project skeleton and the local Go checks. Pull request
-  [#61](https://github.com/vvalderrv/inventory-agent/pull/61) is open.
-  It adds one Go module with two programs, the lint settings, four Go
-  hooks, and the docs change for #51. It builds with Go 1.27, see
-  decision 11 on the planning page. The checks pass, the AI slop gate
-  is clean, and the Copilot review of the head commit, 0881cb4, is
-  clean after one fix. The pull request waits for the owner to merge
-  it. After the merge, #5 stays open for the CI workflow.
+- [#5](https://github.com/vvalderrv/inventory-agent/issues/5): the Go
+  checks. The local part is done. One part is left: the workflow that
+  runs the checks on every pull request. It is not started.
 - Working on the Go code needs two tools on the machine: Go that can
   fetch its toolchain (`go env -w GOTOOLCHAIN=auto`), and
   golangci-lint v2.13.0 or newer on the path.
 
 Next, in the suggested order:
 
-1. The owner merges pull request #61. Then the CI workflow for the
-   Go checks, still under #5. Use the `lfreleng-actions` Go actions.
+1. The CI workflow for the Go checks, still under #5. Use the
+   `lfreleng-actions` Go actions.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -104,9 +103,6 @@ Next, in the suggested order:
 5. The agent work, #13 to #20, and the server work, #21 to #26.
 
 ## Waiting on the owner
-
-- Review and merge pull request
-  [#61](https://github.com/vvalderrv/inventory-agent/pull/61).
 
 - Check the wiki edit setting. See
   [#56](https://github.com/vvalderrv/inventory-agent/issues/56).
