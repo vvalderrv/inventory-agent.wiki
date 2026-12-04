@@ -90,21 +90,28 @@ Done:
 
 In progress:
 
-- Nothing. No issue is labeled `in progress`.
+- [#6](https://github.com/vvalderrv/inventory-agent/issues/6): the
+  security workflows. The owner decided on 2026-12-04 to match
+  `lfreleng-actions`: add the six workflows it requires, and make
+  those required on `main`. They are `aislop`, `zizmor`,
+  `semantic-pull-request`, `sha-pinned-actions`,
+  `package-hardening-audit` and `autolabeler`. Research is on the
+  issue. No workflow is written yet.
 
 Good to know:
 
 - Working on the Go code needs two tools on the machine: Go that can
   fetch its toolchain (`go env -w GOTOOLCHAIN=auto`), and
   golangci-lint v2.13.0 or newer on the path.
-- The "Build/Test" checks run on a pull request, but GitHub does not
-  require them yet. A pull request can still be merged while they
-  fail.
+- The "Build/Test" checks run on a pull request. GitHub does not
+  require them, by the owner's decision: `lfreleng-actions` does not
+  require them either. See decision 9 on the planning page. Wait for
+  them to pass before calling a pull request ready.
 
 Next, in the suggested order:
 
-1. Decide which of the "Build/Test" checks become required on
-   `main`, see #6.
+1. The six workflows of #6, in small pull requests. Make each check
+   required on `main` after it has run and passed.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -115,8 +122,7 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-- Which "Build/Test" checks to require on `main`. See
-  [#6](https://github.com/vvalderrv/inventory-agent/issues/6).
+- Nothing new for #6 right now.
 
 - Check the wiki edit setting. See
   [#56](https://github.com/vvalderrv/inventory-agent/issues/56).

@@ -226,10 +226,17 @@ default branch of `lfreleng-actions/.github`:
   resolved.
 - The `DCO` check must pass. It comes from the DCO GitHub App.
 - Copilot reviews every push.
-- Two scans must pass: `aislop` and `zizmor`.
+- Six workflows must pass: `aislop`, `zizmor`,
+  `semantic-pull-request`, `sha-pinned-actions`,
+  `package-hardening-audit` and `autolabeler`. This was corrected on
+  2026-12-04. The first check, on `lfreleng-actions/.github` itself,
+  showed two. Its other repositories have six.
+- The Go build, test, lint and audit checks are not required checks
+  in its Go repositories.
 - Nobody can bypass the rules.
 
-Sources: `gh api repos/lfreleng-actions/.github/rules/branches/main`
+Sources: `gh api repos/lfreleng-actions/.github/rules/branches/main`,
+`gh api repos/lfreleng-actions/build-metadata-action/rules/branches/main`
 and `gh api repos/lfreleng-actions/.github/rulesets/<id>`
 
 What is set here, in the ruleset "Base Protections" (id 28692159):
@@ -257,9 +264,15 @@ Not set yet:
 - The `DCO` check. It needs the DCO GitHub App on this repository.
   Deferred by the owner on 2026-12-03:
   [#57](https://github.com/vvalderrv/inventory-agent/issues/57).
-- The `aislop` and `zizmor` scans. They need workflows first:
+- The six required workflows. They need workflows in this repository
+  first:
   [#6](https://github.com/vvalderrv/inventory-agent/issues/6) and
-  [#37](https://github.com/vvalderrv/inventory-agent/issues/37).
+  [#37](https://github.com/vvalderrv/inventory-agent/issues/37). A
+  check is made required only after it has run and passed here.
+
+Decided by the owner on 2026-12-04: match `lfreleng-actions`. The
+"Build/Test" checks run on every pull request, and they are not
+required checks.
 
 ### 10. Security reports: GitHub private vulnerability reporting
 
