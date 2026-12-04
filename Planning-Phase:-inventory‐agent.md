@@ -304,7 +304,11 @@ What was checked:
 - The golangci-lint changelog lists "go1.27 support".
   Source: https://github.com/golangci/golangci-lint/blob/main/CHANGELOG.md
 
-Not checked: govulncheck, gosec and staticcheck against Go 1.27.
+Checked on 2026-12-04, in the first workflow runs: govulncheck v1.5.0
+works with Go 1.27.4. gosec v2.27.1 and staticcheck v0.7.0, the
+versions the reusable workflow installs, do not. Both checks run
+inside golangci-lint v2.15.0, which does work. See
+[#63](https://github.com/vvalderrv/inventory-agent/issues/63).
 
 ## Work items
 
@@ -321,7 +325,8 @@ Repository setup:
 [#39](https://github.com/vvalderrv/inventory-agent/issues/39),
 [#40](https://github.com/vvalderrv/inventory-agent/issues/40),
 [#56](https://github.com/vvalderrv/inventory-agent/issues/56),
-[#57](https://github.com/vvalderrv/inventory-agent/issues/57)
+[#57](https://github.com/vvalderrv/inventory-agent/issues/57),
+[#63](https://github.com/vvalderrv/inventory-agent/issues/63)
 
 From the review of pull request #41:
 [#43](https://github.com/vvalderrv/inventory-agent/issues/43),

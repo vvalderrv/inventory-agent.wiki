@@ -84,16 +84,20 @@ Done:
 In progress:
 
 - [#5](https://github.com/vvalderrv/inventory-agent/issues/5): the Go
-  checks. The local part is done. One part is left: the workflow that
-  runs the checks on every pull request. It is not started.
+  checks. The local part is done. The last part is the workflow that
+  runs the checks on every pull request. Pull request
+  [#62](https://github.com/vvalderrv/inventory-agent/pull/62) adds
+  it. It calls the reusable Go workflow from `lfreleng-actions`. All
+  ten jobs pass on the head commit, a320ea0, and the Copilot review
+  is clean. It waits for the owner to merge it.
 - Working on the Go code needs two tools on the machine: Go that can
   fetch its toolchain (`go env -w GOTOOLCHAIN=auto`), and
   golangci-lint v2.13.0 or newer on the path.
 
 Next, in the suggested order:
 
-1. The CI workflow for the Go checks, still under #5. Use the
-   `lfreleng-actions` Go actions.
+1. The owner merges pull request #62. Then close #5, and decide
+   which of the new checks become required on `main`, see #6.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -103,6 +107,9 @@ Next, in the suggested order:
 5. The agent work, #13 to #20, and the server work, #21 to #26.
 
 ## Waiting on the owner
+
+- Review and merge pull request
+  [#62](https://github.com/vvalderrv/inventory-agent/pull/62).
 
 - Check the wiki edit setting. See
   [#56](https://github.com/vvalderrv/inventory-agent/issues/56).
