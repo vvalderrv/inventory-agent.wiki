@@ -77,15 +77,24 @@ Done:
 
 In progress:
 
-- [#5](https://github.com/vvalderrv/inventory-agent/issues/5): the Go
-  project skeleton and the Go checks. The Go version is decided:
-  1.27. See decision 11 on the planning page. Not started: the code.
-  The owner's machine has Go 1.25.9, so it needs a newer Go first.
-  #51 is done in the same pull request.
+- [#5](https://github.com/vvalderrv/inventory-agent/issues/5) and
+  [#51](https://github.com/vvalderrv/inventory-agent/issues/51): the
+  Go project skeleton and the local Go checks. Pull request
+  [#61](https://github.com/vvalderrv/inventory-agent/pull/61) is open.
+  It adds one Go module with two programs, the lint settings, four Go
+  hooks, and the docs change for #51. It builds with Go 1.27, see
+  decision 11 on the planning page. The checks pass, the AI slop gate
+  is clean, and the Copilot review of the head commit, 0881cb4, is
+  clean after one fix. The pull request waits for the owner to merge
+  it. After the merge, #5 stays open for the CI workflow.
+- Working on the Go code needs two tools on the machine: Go that can
+  fetch its toolchain (`go env -w GOTOOLCHAIN=auto`), and
+  golangci-lint v2.13.0 or newer on the path.
 
 Next, in the suggested order:
 
-1. Finish #5, with #51.
+1. The owner merges pull request #61. Then the CI workflow for the
+   Go checks, still under #5. Use the `lfreleng-actions` Go actions.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -96,8 +105,8 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-- How to get Go 1.27 on the owner's machine. See
-  [#5](https://github.com/vvalderrv/inventory-agent/issues/5).
+- Review and merge pull request
+  [#61](https://github.com/vvalderrv/inventory-agent/pull/61).
 
 - Check the wiki edit setting. See
   [#56](https://github.com/vvalderrv/inventory-agent/issues/56).
