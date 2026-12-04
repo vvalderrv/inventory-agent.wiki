@@ -96,7 +96,12 @@ In progress:
   those required on `main`. They are `aislop`, `zizmor`,
   `semantic-pull-request`, `sha-pinned-actions`,
   `package-hardening-audit` and `autolabeler`. Research is on the
-  issue. No workflow is written yet.
+  issue. Pull request
+  [#64](https://github.com/vvalderrv/inventory-agent/pull/64) adds
+  the first two: `semantic-pull-request` and `sha-pinned-actions`.
+  All checks pass on the head commit, 2a73292, and the Copilot review
+  is clean after two fixes. It waits for the owner to merge it. Four
+  workflows are left.
 
 Good to know:
 
@@ -110,8 +115,9 @@ Good to know:
 
 Next, in the suggested order:
 
-1. The six workflows of #6, in small pull requests. Make each check
-   required on `main` after it has run and passed.
+1. The owner merges pull request #64. Then make its two checks
+   required on `main`. Then the other four workflows of #6, in small
+   pull requests.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -122,7 +128,8 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-- Nothing new for #6 right now.
+- Review and merge pull request
+  [#64](https://github.com/vvalderrv/inventory-agent/pull/64).
 
 - Check the wiki edit setting. See
   [#56](https://github.com/vvalderrv/inventory-agent/issues/56).
