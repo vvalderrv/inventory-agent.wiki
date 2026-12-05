@@ -247,12 +247,15 @@ What is set here, in the ruleset "Base Protections" (id 28692159):
   reviews are dismissed on push. Review threads must be resolved.
 - Copilot reviews every push, and draft pull requests too. Checked on
   pull request #59: a review started by itself, with no request.
-- Three status checks must pass, since 2026-12-05:
+- Six status checks must pass, since 2026-12-05:
   `Semantic Pull Request / Semantic Pull Request`,
-  `Check SHA pinned actions / Audit action pins` and
-  `Check SHA pinned actions / Validate Workflow Inputs`. A repository
-  owned by a user account cannot use organisation rulesets, so these
-  are required status checks from workflows in this repository.
+  `Check SHA pinned actions / Audit action pins`,
+  `Check SHA pinned actions / Validate Workflow Inputs`,
+  `Audit package manager hardening / Audit package manager hardening`,
+  `Audit package manager hardening / Validate Workflow Inputs` and
+  `Audit Workflows`, which is zizmor. A repository owned by a user
+  account cannot use organisation rulesets, so these are required
+  status checks from workflows in this repository.
 - Nobody can bypass the rules.
 
 One difference, chosen by the owner: zero approvals are required, not
@@ -270,17 +273,16 @@ Not set yet:
 - The `DCO` check. It needs the DCO GitHub App on this repository.
   Deferred by the owner on 2026-12-03:
   [#57](https://github.com/vvalderrv/inventory-agent/issues/57).
-- Four of the six required workflows: `package-hardening-audit`
-  ([#65](https://github.com/vvalderrv/inventory-agent/issues/65)),
-  `autolabeler`
-  ([#66](https://github.com/vvalderrv/inventory-agent/issues/66)),
-  `zizmor`
-  ([#67](https://github.com/vvalderrv/inventory-agent/issues/67)) and
+- Two of the six required workflows: `autolabeler`
+  ([#66](https://github.com/vvalderrv/inventory-agent/issues/66)) and
   `aislop`
   ([#68](https://github.com/vvalderrv/inventory-agent/issues/68)). A
   check is made required only after it has run and passed here. The
   index of all checks is on
   [#6](https://github.com/vvalderrv/inventory-agent/issues/6).
+- The package hardening audit is required, but it reports and does
+  not fail yet:
+  [#65](https://github.com/vvalderrv/inventory-agent/issues/65).
 
 Decided by the owner on 2026-12-04: match `lfreleng-actions`. The
 "Build/Test" checks run on every pull request, and they are not

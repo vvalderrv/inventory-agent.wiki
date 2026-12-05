@@ -96,18 +96,17 @@ In progress:
   those required on `main`. They are `aislop`, `zizmor`,
   `semantic-pull-request`, `sha-pinned-actions`,
   `package-hardening-audit` and `autolabeler`. Research is on the
-  issue. The first two are on `main` and required since 2026-12-05,
-  from pull request
-  [#64](https://github.com/vvalderrv/inventory-agent/pull/64):
-  `semantic-pull-request` and `sha-pinned-actions`. Pull request
-  [#75](https://github.com/vvalderrv/inventory-agent/pull/75) adds
-  the next two: `package-hardening-audit`,
-  [#65](https://github.com/vvalderrv/inventory-agent/issues/65), and
-  `zizmor`,
-  [#67](https://github.com/vvalderrv/inventory-agent/issues/67). All
-  17 checks pass on its head commit, 0246d3b, and the Copilot review
-  is clean. It waits for the owner to merge it. Two workflows are
-  left: `autolabeler`, #66, and `aislop`, #68.
+  issue. Four of the six are on `main` and required since
+  2026-12-05: `semantic-pull-request` and `sha-pinned-actions`, from
+  pull request
+  [#64](https://github.com/vvalderrv/inventory-agent/pull/64), and
+  `package-hardening-audit` and `zizmor`, from pull request
+  [#75](https://github.com/vvalderrv/inventory-agent/pull/75). Six
+  status checks are required on `main`. Two workflows are left:
+  `autolabeler`, #66, and `aislop`, #68. Neither is started.
+- The package hardening audit reports and does not fail yet. It has
+  three findings to bring to zero:
+  [#65](https://github.com/vvalderrv/inventory-agent/issues/65).
 - Every check and workflow this project needs has an issue. The
   index is a comment on #6, dated 2026-12-05. New issues: #65 to #74.
 
@@ -123,9 +122,8 @@ Good to know:
 
 Next, in the suggested order:
 
-1. The owner merges pull request #75. Then make its three checks
-   required on `main`. Then #66 and #68, the last two of the six.
-   Then #70, #73, #71, #69 and #72.
+1. #66 and #68, the last two of the six. Then #70, #73, #71, #69
+   and #72. Then the findings in #65.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -136,8 +134,8 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-- Review and merge pull request
-  [#75](https://github.com/vvalderrv/inventory-agent/pull/75).
+- Which labels pull requests should get. See
+  [#66](https://github.com/vvalderrv/inventory-agent/issues/66).
 - Whether to add a CodeQL scan. See
   [#74](https://github.com/vvalderrv/inventory-agent/issues/74).
 
