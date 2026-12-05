@@ -338,6 +338,86 @@ versions the reusable workflow installs, do not. Both checks run
 inside golangci-lint v2.15.0, which does work. See
 [#63](https://github.com/vvalderrv/inventory-agent/issues/63).
 
+### 12. The hooks in CI: the linting workflow
+
+Decided 2026-12-05, by the owner. Tracked in
+[#71](https://github.com/vvalderrv/inventory-agent/issues/71). The
+workflow is in pull request
+[#86](https://github.com/vvalderrv/inventory-agent/pull/86). When
+this was written, the pull request was ready and not merged yet.
+
+The pre-commit hooks run on GitHub for every pull request. The
+workflow `.github/workflows/linting.yaml` calls the reusable linting
+workflow of `lfreleng-actions/generic-workflows`, pinned to commit
+7b57200, which is v0.8.2. That workflow runs the hooks with prek.
+
+The choices:
+
+1. The four Go hooks are left out: `go-fmt`, `go-mod-tidy`, `go-vet`
+   and `golangci-lint`. The reusable workflow prepares Rust and
+   Node.js only, not Go. "Build/Test" covers format, vet and lint.
+   `go mod tidy` is not covered:
+   [#83](https://github.com/vvalderrv/inventory-agent/issues/83).
+2. `gitlint` is left out for now. The reusable workflow runs a hook
+   for commit messages only with the input `commit_range`, and the
+   caller in `lfreleng-actions/.github` does not set it. gitlint in
+   CI would also judge Dependabot's commits: the commit of pull
+   request #80 has a subject of 61 characters, over the limit of 50.
+   [#84](https://github.com/vvalderrv/inventory-agent/issues/84).
+3. The workflow runs on pull requests only, as the caller in
+   `lfreleng-actions/.github` does. Every change reaches `main`
+   through a pull request.
+4. The network mode is `audit`, the default: it records where the
+   hooks connect and blocks nothing. `lfreleng-actions` keeps that
+   default. The move to `block`:
+   [#85](https://github.com/vvalderrv/inventory-agent/issues/85).
+5. Two hooks get an argument in `.pre-commit-config.yaml`, so that
+   they also work on a clean checkout: `check-added-large-files`
+   with `--enforce-all`, and `check-merge-conflict` with
+   `--assume-in-merge`.
+6. `gitleaks` is left out of this workflow. It scans what is staged,
+   and a clean checkout has nothing staged. It still runs before
+   each commit on the contributor's machine. GitHub secret scanning
+   and push protection are on. A scan for secrets in CI:
+   [#87](https://github.com/vvalderrv/inventory-agent/issues/87).
+7. `no-commit-to-branch` is left out of this workflow. In a pull
+   request run Git is not on a named branch, so the hook always
+   passes. The ruleset for `main` refuses a direct push.
+
+The rule behind 6 and 7: a hook that cannot check anything in CI is
+left out, so that a green check never stands for a check that did not
+happen.
+
+What was checked:
+
+- How the reusable workflow selects hooks, which stages it reaches,
+  which toolchains it prepares, its inputs and its network modes.
+  Source: `docs/linting.md` in `lfreleng-actions/generic-workflows`
+  at commit 7b57200.
+- What the caller of `lfreleng-actions` sets. Source:
+  `.github/workflows/linting.yaml` in `lfreleng-actions/.github`.
+- That `golangci-lint run` with this repository's settings reports a
+  badly formatted file. Source: a test with golangci-lint v2.15.0 on
+  2026-12-05.
+- Choices 5 to 7 came from the Copilot review of pull request #86.
+  Each claim was checked against the code of the hook at the commit
+  pinned in `.pre-commit-config.yaml`: the `gitleaks` hook
+  definition, and `check_added_large_files.py`,
+  `check_merge_conflict.py` and `no_commit_to_branch.py` of
+  `pre-commit-hooks`.
+- That the hooks really run in CI, and that a failing hook fails the
+  check. Sources: the log of the job "Lint: lint-all" in pull
+  request #86, and the test in draft pull request #88, which was
+  closed without a merge:
+  https://github.com/vvalderrv/inventory-agent/actions/runs/47563743767
+
+Not decided yet: whether the check "Linting" becomes a required
+check. The owner decides.
+
+Not proven: each single hook with a bad file of its own. The local
+hooks fix or refuse such a file, so it cannot be committed for a
+test.
+
 ## Work items
 
 Every task is an issue:
@@ -367,6 +447,12 @@ Checks and workflows, from the index on issue 6:
 [#72](https://github.com/vvalderrv/inventory-agent/issues/72),
 [#73](https://github.com/vvalderrv/inventory-agent/issues/73),
 [#74](https://github.com/vvalderrv/inventory-agent/issues/74)
+
+Found during the work on issue 71, the linting workflow:
+[#83](https://github.com/vvalderrv/inventory-agent/issues/83),
+[#84](https://github.com/vvalderrv/inventory-agent/issues/84),
+[#85](https://github.com/vvalderrv/inventory-agent/issues/85),
+[#87](https://github.com/vvalderrv/inventory-agent/issues/87)
 
 From the review of pull request #41:
 [#43](https://github.com/vvalderrv/inventory-agent/issues/43),
