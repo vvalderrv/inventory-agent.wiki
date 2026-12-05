@@ -101,8 +101,16 @@ In progress:
   requests from forks are tracked in
   [#77](https://github.com/vvalderrv/inventory-agent/issues/77).
   The issue stays open as the index for the workflows still to do.
+- [#70](https://github.com/vvalderrv/inventory-agent/issues/70):
+  Dependabot updates. Pull request
+  [#79](https://github.com/vvalderrv/inventory-agent/pull/79) adds
+  `.github/dependabot.yml`, for the actions and the Go packages. All
+  19 checks pass on its head commit, a83a790. The Copilot review has
+  no open issues. It says "Needs a closer look": the first Dependabot
+  pull request must be checked live after the merge. It waits for the
+  owner to merge it.
 - The package hardening audit reports and does not fail yet. It has
-  three findings to bring to zero:
+  two findings left to bring to zero, `go.lockfile` and `go.ci`:
   [#65](https://github.com/vvalderrv/inventory-agent/issues/65).
 - Every check and workflow this project needs has an issue. The
   index is a comment on #6, dated 2026-12-05. New issues: #65 to #74.
@@ -119,8 +127,9 @@ Good to know:
 
 Next, in the suggested order:
 
-1. #70, Dependabot updates. Then #73, #71, #69 and #72. Then the
-   findings in #65.
+1. The owner merges pull request #79. Then check the first
+   Dependabot pull request against the eight required checks. Then
+   #73, #71, #69 and #72. Then the findings in #65.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -130,6 +139,11 @@ Next, in the suggested order:
 5. The agent work, #13 to #20, and the server work, #21 to #26.
 
 ## Waiting on the owner
+
+- Review and merge pull request
+  [#79](https://github.com/vvalderrv/inventory-agent/pull/79).
+- Whether to turn on Dependabot security updates. See
+  [#70](https://github.com/vvalderrv/inventory-agent/issues/70).
 
 - Whether to add a CodeQL scan. See
   [#74](https://github.com/vvalderrv/inventory-agent/issues/74).
