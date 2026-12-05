@@ -97,6 +97,14 @@ Done:
 
 In progress:
 
+- [#73](https://github.com/vvalderrv/inventory-agent/issues/73): run
+  Build/Test on pushes to `main`. Pull request
+  [#82](https://github.com/vvalderrv/inventory-agent/pull/82) is
+  open, head commit ff86462. All 19 checks pass. It is NOT ready:
+  the Copilot review recommends changes, with one finding that is
+  not yet checked, answered or resolved. The finding: the
+  concurrency group can still cancel a waiting run on `main`, so a
+  merge could get no result. This is the next thing to do.
 - [#6](https://github.com/vvalderrv/inventory-agent/issues/6): the
   index of every check and workflow. The six workflows that
   `lfreleng-actions` requires are all on `main` since 2026-12-05,
@@ -126,8 +134,10 @@ Good to know:
 
 Next, in the suggested order:
 
-1. #73, run Build/Test on pushes to `main`. Then #71, #69 and #72.
-   Then the findings in #65.
+1. Finish pull request #82 for #73: check the Copilot finding, fix
+   it, answer and resolve the thread, wait for a clean review. The
+   owner merges. Then confirm a Build/Test run starts on `main`.
+   Then #71, #69 and #72. Then the findings in #65.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
