@@ -91,27 +91,16 @@ Done:
 In progress:
 
 - [#6](https://github.com/vvalderrv/inventory-agent/issues/6): the
-  security workflows. The owner decided on 2026-12-04 to match
-  `lfreleng-actions`: add the six workflows it requires, and make
-  those required on `main`. They are `aislop`, `zizmor`,
-  `semantic-pull-request`, `sha-pinned-actions`,
-  `package-hardening-audit` and `autolabeler`. Research is on the
-  issue. Four of the six are on `main` and required since
-  2026-12-05: `semantic-pull-request` and `sha-pinned-actions`, from
-  pull request
-  [#64](https://github.com/vvalderrv/inventory-agent/pull/64), and
-  `package-hardening-audit` and `zizmor`, from pull request
-  [#75](https://github.com/vvalderrv/inventory-agent/pull/75). The
-  fifth, `aislop`, is on `main` and required since 2026-12-05, from
-  pull request
-  [#76](https://github.com/vvalderrv/inventory-agent/pull/76). Seven
-  status checks are required on `main`. One workflow is left:
-  `autolabeler`, #66. Pull request
-  [#78](https://github.com/vvalderrv/inventory-agent/pull/78) adds
-  it, with the labels `lfreleng-actions` uses. It runs on the
-  `pull_request` trigger only, by the owner's decision. All required
-  checks pass on its head commit, dc5ebed, and the Copilot review is
-  clean after one fix. It waits for the owner to merge it.
+  index of every check and workflow. The six workflows that
+  `lfreleng-actions` requires are all on `main` since 2026-12-05,
+  and their checks are required: `semantic-pull-request`,
+  `sha-pinned-actions`, `package-hardening-audit`, `zizmor`, `aislop`
+  and `autolabeler`. Eight status checks are required on `main`. The
+  list is in decision 9 on the planning page. The autolabeler runs
+  on the `pull_request` trigger only, by the owner's decision. Pull
+  requests from forks are tracked in
+  [#77](https://github.com/vvalderrv/inventory-agent/issues/77).
+  The issue stays open as the index for the workflows still to do.
 - The package hardening audit reports and does not fail yet. It has
   three findings to bring to zero:
   [#65](https://github.com/vvalderrv/inventory-agent/issues/65).
@@ -130,9 +119,8 @@ Good to know:
 
 Next, in the suggested order:
 
-1. The owner merges pull request #78. Then make "Label PR / Label
-   PR" required. That finishes the six. Then #70, #73, #71, #69 and
-   #72. Then the findings in #65.
+1. #70, Dependabot updates. Then #73, #71, #69 and #72. Then the
+   findings in #65.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -143,8 +131,6 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-- Review and merge pull request
-  [#78](https://github.com/vvalderrv/inventory-agent/pull/78).
 - Whether to add a CodeQL scan. See
   [#74](https://github.com/vvalderrv/inventory-agent/issues/74).
 

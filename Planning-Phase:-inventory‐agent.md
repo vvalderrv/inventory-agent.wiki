@@ -247,16 +247,17 @@ What is set here, in the ruleset "Base Protections" (id 28692159):
   reviews are dismissed on push. Review threads must be resolved.
 - Copilot reviews every push, and draft pull requests too. Checked on
   pull request #59: a review started by itself, with no request.
-- Seven status checks must pass, since 2026-12-05:
+- Eight status checks must pass, since 2026-12-05:
   `Semantic Pull Request / Semantic Pull Request`,
   `Check SHA pinned actions / Audit action pins`,
   `Check SHA pinned actions / Validate Workflow Inputs`,
   `Audit package manager hardening / Audit package manager hardening`,
   `Audit package manager hardening / Validate Workflow Inputs`,
-  `Audit Workflows`, which is zizmor, and `AI Slop Scan`. A
-  repository owned by a user account cannot use organisation
-  rulesets, so these are required status checks from workflows in
-  this repository.
+  `Audit Workflows`, which is zizmor, `AI Slop Scan` and
+  `Label PR / Label PR`, which is the autolabeler. A repository
+  owned by a user account cannot use organisation rulesets, so these
+  are required status checks from workflows in this repository.
+  They cover all six workflows `lfreleng-actions` requires.
 - Nobody can bypass the rules.
 
 One difference, chosen by the owner: zero approvals are required, not
@@ -274,10 +275,11 @@ Not set yet:
 - The `DCO` check. It needs the DCO GitHub App on this repository.
   Deferred by the owner on 2026-12-03:
   [#57](https://github.com/vvalderrv/inventory-agent/issues/57).
-- One of the six required workflows: `autolabeler`
-  ([#66](https://github.com/vvalderrv/inventory-agent/issues/66)). A
-  check is made required only after it has run and passed here. The
-  index of all checks is on
+- Labels for pull requests from forks. The autolabeler runs on the
+  `pull_request` trigger only, by the owner's decision on
+  2026-12-05. `lfreleng-actions` also uses `pull_request_target`:
+  [#77](https://github.com/vvalderrv/inventory-agent/issues/77).
+  The index of all checks is on
   [#6](https://github.com/vvalderrv/inventory-agent/issues/6).
 - The package hardening audit is required, but it reports and does
   not fail yet:
@@ -420,4 +422,5 @@ Future:
 [#31](https://github.com/vvalderrv/inventory-agent/issues/31),
 [#32](https://github.com/vvalderrv/inventory-agent/issues/32),
 [#58](https://github.com/vvalderrv/inventory-agent/issues/58),
-[#60](https://github.com/vvalderrv/inventory-agent/issues/60)
+[#60](https://github.com/vvalderrv/inventory-agent/issues/60),
+[#77](https://github.com/vvalderrv/inventory-agent/issues/77)
