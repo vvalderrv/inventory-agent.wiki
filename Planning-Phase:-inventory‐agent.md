@@ -247,6 +247,12 @@ What is set here, in the ruleset "Base Protections" (id 28692159):
   reviews are dismissed on push. Review threads must be resolved.
 - Copilot reviews every push, and draft pull requests too. Checked on
   pull request #59: a review started by itself, with no request.
+- Three status checks must pass, since 2026-12-05:
+  `Semantic Pull Request / Semantic Pull Request`,
+  `Check SHA pinned actions / Audit action pins` and
+  `Check SHA pinned actions / Validate Workflow Inputs`. A repository
+  owned by a user account cannot use organisation rulesets, so these
+  are required status checks from workflows in this repository.
 - Nobody can bypass the rules.
 
 One difference, chosen by the owner: zero approvals are required, not
@@ -264,11 +270,17 @@ Not set yet:
 - The `DCO` check. It needs the DCO GitHub App on this repository.
   Deferred by the owner on 2026-12-03:
   [#57](https://github.com/vvalderrv/inventory-agent/issues/57).
-- The six required workflows. They need workflows in this repository
-  first:
-  [#6](https://github.com/vvalderrv/inventory-agent/issues/6) and
-  [#37](https://github.com/vvalderrv/inventory-agent/issues/37). A
-  check is made required only after it has run and passed here.
+- Four of the six required workflows: `package-hardening-audit`
+  ([#65](https://github.com/vvalderrv/inventory-agent/issues/65)),
+  `autolabeler`
+  ([#66](https://github.com/vvalderrv/inventory-agent/issues/66)),
+  `zizmor`
+  ([#67](https://github.com/vvalderrv/inventory-agent/issues/67)) and
+  `aislop`
+  ([#68](https://github.com/vvalderrv/inventory-agent/issues/68)). A
+  check is made required only after it has run and passed here. The
+  index of all checks is on
+  [#6](https://github.com/vvalderrv/inventory-agent/issues/6).
 
 Decided by the owner on 2026-12-04: match `lfreleng-actions`. The
 "Build/Test" checks run on every pull request, and they are not
@@ -340,6 +352,18 @@ Repository setup:
 [#56](https://github.com/vvalderrv/inventory-agent/issues/56),
 [#57](https://github.com/vvalderrv/inventory-agent/issues/57),
 [#63](https://github.com/vvalderrv/inventory-agent/issues/63)
+
+Checks and workflows, from the index on issue 6:
+[#65](https://github.com/vvalderrv/inventory-agent/issues/65),
+[#66](https://github.com/vvalderrv/inventory-agent/issues/66),
+[#67](https://github.com/vvalderrv/inventory-agent/issues/67),
+[#68](https://github.com/vvalderrv/inventory-agent/issues/68),
+[#69](https://github.com/vvalderrv/inventory-agent/issues/69),
+[#70](https://github.com/vvalderrv/inventory-agent/issues/70),
+[#71](https://github.com/vvalderrv/inventory-agent/issues/71),
+[#72](https://github.com/vvalderrv/inventory-agent/issues/72),
+[#73](https://github.com/vvalderrv/inventory-agent/issues/73),
+[#74](https://github.com/vvalderrv/inventory-agent/issues/74)
 
 From the review of pull request #41:
 [#43](https://github.com/vvalderrv/inventory-agent/issues/43),

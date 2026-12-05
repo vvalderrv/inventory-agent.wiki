@@ -96,11 +96,20 @@ In progress:
   those required on `main`. They are `aislop`, `zizmor`,
   `semantic-pull-request`, `sha-pinned-actions`,
   `package-hardening-audit` and `autolabeler`. Research is on the
-  issue. The first two are on `main` since 2026-12-05, from pull
-  request [#64](https://github.com/vvalderrv/inventory-agent/pull/64):
-  `semantic-pull-request` and `sha-pinned-actions`. They run on every
-  pull request. GitHub does not require them yet. Four workflows are
-  left.
+  issue. The first two are on `main` and required since 2026-12-05,
+  from pull request
+  [#64](https://github.com/vvalderrv/inventory-agent/pull/64):
+  `semantic-pull-request` and `sha-pinned-actions`. Pull request
+  [#75](https://github.com/vvalderrv/inventory-agent/pull/75) adds
+  the next two: `package-hardening-audit`,
+  [#65](https://github.com/vvalderrv/inventory-agent/issues/65), and
+  `zizmor`,
+  [#67](https://github.com/vvalderrv/inventory-agent/issues/67). All
+  17 checks pass on its head commit, 0246d3b, and the Copilot review
+  is clean. It waits for the owner to merge it. Two workflows are
+  left: `autolabeler`, #66, and `aislop`, #68.
+- Every check and workflow this project needs has an issue. The
+  index is a comment on #6, dated 2026-12-05. New issues: #65 to #74.
 
 Good to know:
 
@@ -114,8 +123,9 @@ Good to know:
 
 Next, in the suggested order:
 
-1. Make the two checks from pull request #64 required on `main`.
-   Then the other four workflows of #6, in small pull requests.
+1. The owner merges pull request #75. Then make its three checks
+   required on `main`. Then #66 and #68, the last two of the six.
+   Then #70, #73, #71, #69 and #72.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -126,9 +136,10 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-- A yes to make the title check and the pin check required on
-  `main`. It changes a repository setting. See
-  [#6](https://github.com/vvalderrv/inventory-agent/issues/6).
+- Review and merge pull request
+  [#75](https://github.com/vvalderrv/inventory-agent/pull/75).
+- Whether to add a CodeQL scan. See
+  [#74](https://github.com/vvalderrv/inventory-agent/issues/74).
 
 - Check the wiki edit setting. See
   [#56](https://github.com/vvalderrv/inventory-agent/issues/56).
