@@ -87,6 +87,13 @@ Done:
   of the dependencies. It calls the reusable Go workflow from
   `lfreleng-actions`. That finished
   [#5](https://github.com/vvalderrv/inventory-agent/issues/5).
+- Dependabot keeps the pinned actions and the Go packages current,
+  since 2026-12-05:
+  [#70](https://github.com/vvalderrv/inventory-agent/issues/70).
+  `.github/dependabot.yml` checks weekly, with a wait of 7 days for
+  new releases. Dependabot alerts and security updates are on. Its
+  first two pull requests, #80 and #81, passed the eight required
+  checks and were merged.
 
 In progress:
 
@@ -101,18 +108,6 @@ In progress:
   requests from forks are tracked in
   [#77](https://github.com/vvalderrv/inventory-agent/issues/77).
   The issue stays open as the index for the workflows still to do.
-- [#70](https://github.com/vvalderrv/inventory-agent/issues/70):
-  Dependabot updates. `.github/dependabot.yml` is on `main` since
-  2026-12-05, from pull request
-  [#79](https://github.com/vvalderrv/inventory-agent/pull/79). It
-  covers the actions and the Go packages, weekly. Its first two
-  pull requests,
-  [#80](https://github.com/vvalderrv/inventory-agent/pull/80) and
-  [#81](https://github.com/vvalderrv/inventory-agent/pull/81), were
-  checked and merged the same day. The title check, signed commits
-  and the label check all work for Dependabot. One part is left:
-  the owner's decision on Dependabot alerts and security updates.
-  Both are off.
 - The package hardening audit reports and does not fail yet. It has
   two findings left to bring to zero, `go.lockfile` and `go.ci`:
   [#65](https://github.com/vvalderrv/inventory-agent/issues/65).
@@ -131,9 +126,8 @@ Good to know:
 
 Next, in the suggested order:
 
-1. The owner decides on Dependabot alerts and security updates.
-   That finishes #70. Then #73, #71, #69 and #72. Then the findings
-   in #65.
+1. #73, run Build/Test on pushes to `main`. Then #71, #69 and #72.
+   Then the findings in #65.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -144,8 +138,6 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-- Whether to turn on Dependabot alerts and security updates. See
-  [#70](https://github.com/vvalderrv/inventory-agent/issues/70).
 - Whether to turn on Dependabot security updates. See
   [#70](https://github.com/vvalderrv/inventory-agent/issues/70).
 
