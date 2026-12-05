@@ -101,16 +101,12 @@ In progress:
   pull request
   [#64](https://github.com/vvalderrv/inventory-agent/pull/64), and
   `package-hardening-audit` and `zizmor`, from pull request
-  [#75](https://github.com/vvalderrv/inventory-agent/pull/75). Six
-  status checks are required on `main`. Two workflows are left:
-  `autolabeler`, #66, and `aislop`, #68. The autolabeler is not
-  started.
-- [#68](https://github.com/vvalderrv/inventory-agent/issues/68): the
-  aislop scan. Pull request
-  [#76](https://github.com/vvalderrv/inventory-agent/pull/76) adds
-  it. All 19 checks pass on its head commit, 41cb1a3, and the Copilot
-  review is clean after four rounds and six fixes. It waits for the
-  owner to merge it. Then the check "AI Slop Scan" is made required.
+  [#75](https://github.com/vvalderrv/inventory-agent/pull/75). The
+  fifth, `aislop`, is on `main` and required since 2026-12-05, from
+  pull request
+  [#76](https://github.com/vvalderrv/inventory-agent/pull/76). Seven
+  status checks are required on `main`. One workflow is left:
+  `autolabeler`, #66. It is not started.
 - The package hardening audit reports and does not fail yet. It has
   three findings to bring to zero:
   [#65](https://github.com/vvalderrv/inventory-agent/issues/65).
@@ -129,9 +125,9 @@ Good to know:
 
 Next, in the suggested order:
 
-1. The owner merges pull request #76. Then make "AI Slop Scan"
-   required. Then #66, the last of the six. Then #70, #73, #71, #69
-   and #72. Then the findings in #65.
+1. #66, the autolabeler, the last of the six. It needs the owner's
+   choice of labels first. Then #70, #73, #71, #69 and #72. Then the
+   findings in #65.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -142,8 +138,6 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-- Review and merge pull request
-  [#76](https://github.com/vvalderrv/inventory-agent/pull/76).
 
 - Which labels pull requests should get. See
   [#66](https://github.com/vvalderrv/inventory-agent/issues/66).
