@@ -102,13 +102,12 @@ In progress:
   [#77](https://github.com/vvalderrv/inventory-agent/issues/77).
   The issue stays open as the index for the workflows still to do.
 - [#70](https://github.com/vvalderrv/inventory-agent/issues/70):
-  Dependabot updates. Pull request
-  [#79](https://github.com/vvalderrv/inventory-agent/pull/79) adds
-  `.github/dependabot.yml`, for the actions and the Go packages. All
-  19 checks pass on its head commit, a83a790. The Copilot review has
-  no open issues. It says "Needs a closer look": the first Dependabot
-  pull request must be checked live after the merge. It waits for the
-  owner to merge it.
+  Dependabot updates. `.github/dependabot.yml` is on `main` since
+  2026-12-05, from pull request
+  [#79](https://github.com/vvalderrv/inventory-agent/pull/79). It
+  covers the actions and the Go packages, weekly. One part is left:
+  check the first Dependabot pull request against the eight required
+  checks. None had been opened when this was written.
 - The package hardening audit reports and does not fail yet. It has
   two findings left to bring to zero, `go.lockfile` and `go.ci`:
   [#65](https://github.com/vvalderrv/inventory-agent/issues/65).
@@ -127,9 +126,9 @@ Good to know:
 
 Next, in the suggested order:
 
-1. The owner merges pull request #79. Then check the first
-   Dependabot pull request against the eight required checks. Then
-   #73, #71, #69 and #72. Then the findings in #65.
+1. Check the first Dependabot pull request against the eight
+   required checks, for #70. Then #73, #71, #69 and #72. Then the
+   findings in #65.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -140,8 +139,6 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-- Review and merge pull request
-  [#79](https://github.com/vvalderrv/inventory-agent/pull/79).
 - Whether to turn on Dependabot security updates. See
   [#70](https://github.com/vvalderrv/inventory-agent/issues/70).
 
