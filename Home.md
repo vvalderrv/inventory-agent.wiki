@@ -106,7 +106,12 @@ In progress:
   pull request
   [#76](https://github.com/vvalderrv/inventory-agent/pull/76). Seven
   status checks are required on `main`. One workflow is left:
-  `autolabeler`, #66. It is not started.
+  `autolabeler`, #66. Pull request
+  [#78](https://github.com/vvalderrv/inventory-agent/pull/78) adds
+  it, with the labels `lfreleng-actions` uses. It runs on the
+  `pull_request` trigger only, by the owner's decision. All required
+  checks pass on its head commit, dc5ebed, and the Copilot review is
+  clean after one fix. It waits for the owner to merge it.
 - The package hardening audit reports and does not fail yet. It has
   three findings to bring to zero:
   [#65](https://github.com/vvalderrv/inventory-agent/issues/65).
@@ -125,9 +130,9 @@ Good to know:
 
 Next, in the suggested order:
 
-1. #66, the autolabeler, the last of the six. It needs the owner's
-   choice of labels first. Then #70, #73, #71, #69 and #72. Then the
-   findings in #65.
+1. The owner merges pull request #78. Then make "Label PR / Label
+   PR" required. That finishes the six. Then #70, #73, #71, #69 and
+   #72. Then the findings in #65.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -138,9 +143,8 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-
-- Which labels pull requests should get. See
-  [#66](https://github.com/vvalderrv/inventory-agent/issues/66).
+- Review and merge pull request
+  [#78](https://github.com/vvalderrv/inventory-agent/pull/78).
 - Whether to add a CodeQL scan. See
   [#74](https://github.com/vvalderrv/inventory-agent/issues/74).
 
