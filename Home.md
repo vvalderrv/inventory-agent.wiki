@@ -94,17 +94,17 @@ Done:
   new releases. Dependabot alerts and security updates are on. Its
   first two pull requests, #80 and #81, passed the eight required
   checks and were merged.
+- The workflow "Build/Test" also runs on every push to `main`, since
+  2026-12-05:
+  [#73](https://github.com/vvalderrv/inventory-agent/issues/73), in
+  pull request
+  [#82](https://github.com/vvalderrv/inventory-agent/pull/82), merge
+  commit e3c7703. A run on `main` never waits and is never cancelled,
+  so every merge gets its own result. The first run on `main`
+  started by itself after the merge, and it passed.
 
 In progress:
 
-- [#73](https://github.com/vvalderrv/inventory-agent/issues/73): run
-  Build/Test on pushes to `main`. Pull request
-  [#82](https://github.com/vvalderrv/inventory-agent/pull/82) is
-  open, head commit ff86462. All 19 checks pass. It is NOT ready:
-  the Copilot review recommends changes, with one finding that is
-  not yet checked, answered or resolved. The finding: the
-  concurrency group can still cancel a waiting run on `main`, so a
-  merge could get no result. This is the next thing to do.
 - [#6](https://github.com/vvalderrv/inventory-agent/issues/6): the
   index of every check and workflow. The six workflows that
   `lfreleng-actions` requires are all on `main` since 2026-12-05,
@@ -127,17 +127,18 @@ Good to know:
 - Working on the Go code needs two tools on the machine: Go that can
   fetch its toolchain (`go env -w GOTOOLCHAIN=auto`), and
   golangci-lint v2.13.0 or newer on the path.
-- The "Build/Test" checks run on a pull request. GitHub does not
-  require them, by the owner's decision: `lfreleng-actions` does not
-  require them either. See decision 9 on the planning page. Wait for
-  them to pass before calling a pull request ready.
+- The "Build/Test" checks run on a pull request, and again on every
+  push to `main`. GitHub does not require them, by the owner's
+  decision: `lfreleng-actions` does not require them either. See
+  decision 9 on the planning page. Wait for them to pass before
+  calling a pull request ready.
 
 Next, in the suggested order:
 
-1. Finish pull request #82 for #73: check the Copilot finding, fix
-   it, answer and resolve the thread, wait for a clean review. The
-   owner merges. Then confirm a Build/Test run starts on `main`.
-   Then #71, #69 and #72. Then the findings in #65.
+1. The checks and workflows still to do, one at a time, asking the
+   owner before each: #71, run the hooks in CI. Then #69, the
+   OpenSSF Scorecard. Then #72, the release notes draft. Then the
+   two findings in #65.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -147,9 +148,6 @@ Next, in the suggested order:
 5. The agent work, #13 to #20, and the server work, #21 to #26.
 
 ## Waiting on the owner
-
-- Whether to turn on Dependabot security updates. See
-  [#70](https://github.com/vvalderrv/inventory-agent/issues/70).
 
 - Whether to add a CodeQL scan. See
   [#74](https://github.com/vvalderrv/inventory-agent/issues/74).
