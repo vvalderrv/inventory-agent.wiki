@@ -34,7 +34,7 @@ Done:
 
 - Planning is finished:
   [#34](https://github.com/vvalderrv/inventory-agent/issues/34).
-  Eleven decisions are recorded on the planning page.
+  Twelve decisions are recorded on the planning page.
 - The working rules are set:
   [#33](https://github.com/vvalderrv/inventory-agent/issues/33).
 - Every task found so far has an issue.
@@ -105,6 +105,25 @@ Done:
 
 In progress:
 
+- [#71](https://github.com/vvalderrv/inventory-agent/issues/71): run
+  the pre-commit hooks in CI. Pull request
+  [#86](https://github.com/vvalderrv/inventory-agent/pull/86) is
+  open, head commit 65ad955. It is ready: all checks pass, both
+  Copilot findings are answered and resolved, and the latest Copilot
+  review has no open issues. It waits for the owner to review and
+  merge it. The choices are in decision 12 on the planning page.
+  Proven: the hooks run in CI, and a failing hook fails the check.
+  The test was draft pull request #88, closed without a merge. Seven
+  hooks are left out of the workflow, each for a stated reason. New
+  issues from this work:
+  [#83](https://github.com/vvalderrv/inventory-agent/issues/83),
+  `go mod tidy` in CI.
+  [#84](https://github.com/vvalderrv/inventory-agent/issues/84),
+  gitlint in CI.
+  [#85](https://github.com/vvalderrv/inventory-agent/issues/85),
+  block network egress in the linting workflow.
+  [#87](https://github.com/vvalderrv/inventory-agent/issues/87), scan
+  for secrets in CI.
 - [#6](https://github.com/vvalderrv/inventory-agent/issues/6): the
   index of every check and workflow. The six workflows that
   `lfreleng-actions` requires are all on `main` since 2026-12-05,
@@ -135,10 +154,12 @@ Good to know:
 
 Next, in the suggested order:
 
-1. The checks and workflows still to do, one at a time, asking the
-   owner before each: #71, run the hooks in CI. Then #69, the
+1. Finish #71 after the owner merges pull request #86: check that
+   it is merged, close #71, and ask the owner whether the check
+   "Linting" becomes required. Then the checks and workflows still
+   to do, one at a time, asking the owner before each: #69, the
    OpenSSF Scorecard. Then #72, the release notes draft. Then the
-   two findings in #65.
+   two findings in #65. Then #83, #84, #85 and #87.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -149,6 +170,12 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
+- Review and merge pull request
+  [#86](https://github.com/vvalderrv/inventory-agent/pull/86).
+- Whether the check "Linting" becomes a required check. See
+  [#71](https://github.com/vvalderrv/inventory-agent/issues/71).
+- Whether to delete the test branch `test-linting-fails`. It belongs
+  to the closed pull request #88.
 - Whether to add a CodeQL scan. See
   [#74](https://github.com/vvalderrv/inventory-agent/issues/74).
 
