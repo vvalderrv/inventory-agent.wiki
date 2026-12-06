@@ -34,7 +34,7 @@ Done:
 
 - Planning is finished:
   [#34](https://github.com/vvalderrv/inventory-agent/issues/34).
-  Twelve decisions are recorded on the planning page.
+  Thirteen decisions are recorded on the planning page.
 - The working rules are set:
   [#33](https://github.com/vvalderrv/inventory-agent/issues/33).
 - Every task found so far has an issue.
@@ -126,6 +126,17 @@ Done:
   is the minimum, not the limit. This project adds every other
   workflow and action its own code needs. See decision 8 on the
   planning page.
+- The OpenSSF Scorecard grades the repository's security practices,
+  since 2026-12-06:
+  [#69](https://github.com/vvalderrv/inventory-agent/issues/69), in
+  pull request
+  [#89](https://github.com/vvalderrv/inventory-agent/pull/89), merge
+  commit 63d8b9a. It runs on every push to `main`, once a week, and
+  when the branch rules change. The results are published, by the
+  owner's decision: see decision 13 on the planning page. The first
+  run passed and reported a first score: 5.6 of 10. The low results
+  are listed, each with the issue that tracks it, in
+  [#90](https://github.com/vvalderrv/inventory-agent/issues/90).
 
 In progress:
 
@@ -160,9 +171,9 @@ Good to know:
 Next, in the suggested order:
 
 1. The checks and workflows still to do, one at a time, asking the
-   owner before each: #69, the OpenSSF Scorecard. Then #72, the
-   release notes draft. Then the two findings in #65. Then #83,
-   #84, #85 and #87.
+   owner before each: #72, the release notes draft. Then the two
+   findings in #65. Then #83, #84, #85 and #87. Then #90, the
+   Scorecard findings.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review

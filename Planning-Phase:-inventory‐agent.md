@@ -435,6 +435,53 @@ Not proven: each single hook with a bad file of its own. The local
 hooks fix or refuse such a file, so it cannot be committed for a
 test.
 
+### 13. The OpenSSF Scorecard: results are published
+
+Decided 2026-12-06, by the owner. Tracked in
+[#69](https://github.com/vvalderrv/inventory-agent/issues/69). The
+workflow is on `main` since 2026-12-06, from pull request
+[#89](https://github.com/vvalderrv/inventory-agent/pull/89), merge
+commit 63d8b9a.
+
+The OpenSSF Scorecard grades the security practices of this
+repository. The workflow `.github/workflows/openssf-scorecard.yaml`
+calls the reusable Scorecard workflow of
+`lfreleng-actions/security-workflows`, pinned to commit 7068945,
+which is v0.11.0. It runs on every push to `main`, once a week, on a
+manual run, and when the branch rules change.
+
+The choice: the results are published. They go to the public
+Scorecard API, and to the code scanning page of this repository.
+
+Reasons:
+
+- `lfreleng-actions` publishes too. Its caller sets no inputs, and
+  the input `publish_results` defaults to `true`. Its repository
+  `build-metadata-action` has a public score. Sources: the caller in
+  that repository, the reusable workflow, and
+  https://api.scorecard.dev/projects/github.com/lfreleng-actions/build-metadata-action
+- A judgement, not a checked fact: Scorecard judges things that are
+  already public in a public repository.
+
+What was checked:
+
+- The permissions the calling job must grant, and the rules the
+  Scorecard API sets for the calling workflow. Sources: the example
+  in `security-workflows`, and "Workflow Restrictions" in the README
+  of `ossf/scorecard-action` at commit fa7117d.
+- Keeping the results private would need two inputs off, because the
+  results file is also attached to each run, where it is "available
+  to anybody for five days". Source: "Uploading Artifacts" in the
+  same README.
+- The first run on `main` passed, step by step, and reported a score:
+  5.6 of 10 for commit 63d8b9a. Sources:
+  https://github.com/vvalderrv/inventory-agent/actions/runs/47679496825
+  and
+  https://api.scorecard.dev/projects/github.com/vvalderrv/inventory-agent
+
+The low results are listed, each with the issue that tracks it, in
+[#90](https://github.com/vvalderrv/inventory-agent/issues/90).
+
 ## Work items
 
 Every task is an issue:
@@ -470,6 +517,9 @@ Found during the work on issue 71, the linting workflow:
 [#84](https://github.com/vvalderrv/inventory-agent/issues/84),
 [#85](https://github.com/vvalderrv/inventory-agent/issues/85),
 [#87](https://github.com/vvalderrv/inventory-agent/issues/87)
+
+Found during the work on issue 69, the OpenSSF Scorecard:
+[#90](https://github.com/vvalderrv/inventory-agent/issues/90)
 
 From the review of pull request #41:
 [#43](https://github.com/vvalderrv/inventory-agent/issues/43),
