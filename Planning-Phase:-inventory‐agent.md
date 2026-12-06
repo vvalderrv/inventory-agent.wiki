@@ -207,6 +207,13 @@ https://github.com/lfreleng-actions/.github
   [#5](https://github.com/vvalderrv/inventory-agent/issues/5).
 - `SECURITY.md` is deferred. See decision 10.
 
+Added on 2026-12-06, by the owner: what `lfreleng-actions` requires
+is the minimum, not the limit. This project has every check that
+`lfreleng-actions` requires. On top of that it adds every other
+workflow and action its own code needs. The linting workflow of
+decision 12 is one example: `lfreleng-actions` does not require it,
+and this project runs it.
+
 ### 9. Rules for the branch `main`
 
 Decided 2026-12-03. Tracked in
@@ -289,6 +296,15 @@ Decided by the owner on 2026-12-04: match `lfreleng-actions`. The
 "Build/Test" checks run on every pull request, and they are not
 required checks.
 
+Decided by the owner on 2026-12-06: the check "Linting" of decision
+12 runs on every pull request, and it is not a required check for
+now. `lfreleng-actions` does not require a linting check. The
+ruleset of its repository `build-metadata-action` lists six
+workflows, and linting is not one of them. Its pull request 236 has
+no "Linting" check. Source:
+`gh api repos/lfreleng-actions/build-metadata-action/rules/branches/main`
+and the check runs of that pull request, read on 2026-12-06.
+
 ### 10. Security reports: GitHub private vulnerability reporting
 
 Decided 2026-12-03. Tracked in
@@ -342,9 +358,9 @@ inside golangci-lint v2.15.0, which does work. See
 
 Decided 2026-12-05, by the owner. Tracked in
 [#71](https://github.com/vvalderrv/inventory-agent/issues/71). The
-workflow is in pull request
-[#86](https://github.com/vvalderrv/inventory-agent/pull/86). When
-this was written, the pull request was ready and not merged yet.
+workflow is on `main` since 2026-12-06, from pull request
+[#86](https://github.com/vvalderrv/inventory-agent/pull/86), merge
+commit faeb3c5.
 
 The pre-commit hooks run on GitHub for every pull request. The
 workflow `.github/workflows/linting.yaml` calls the reusable linting
@@ -411,8 +427,9 @@ What was checked:
   closed without a merge:
   https://github.com/vvalderrv/inventory-agent/actions/runs/47563743767
 
-Not decided yet: whether the check "Linting" becomes a required
-check. The owner decides.
+Decided by the owner on 2026-12-06: the check "Linting" is not a
+required check for now. The reasons and the source are in decision
+9. The test branch of pull request #88 is deleted.
 
 Not proven: each single hook with a bad file of its own. The local
 hooks fix or refuse such a file, so it cannot be committed for a
