@@ -28,7 +28,7 @@ are the record.
 
 ## Current status
 
-Last updated: 2026-12-05.
+Last updated: 2026-12-06.
 
 Done:
 
@@ -155,8 +155,9 @@ Good to know:
 Next, in the suggested order:
 
 1. Finish #71 after the owner merges pull request #86: check that
-   it is merged, close #71, and ask the owner whether the check
-   "Linting" becomes required. Then the checks and workflows still
+   it is merged. Ask the owner whether the check "Linting" becomes
+   required, and whether the test branch may be deleted. Then close
+   #71. Then the checks and workflows still
    to do, one at a time, asking the owner before each: #69, the
    OpenSSF Scorecard. Then #72, the release notes draft. Then the
    two findings in #65. Then #83, #84, #85 and #87.
