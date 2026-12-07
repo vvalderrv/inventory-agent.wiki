@@ -182,6 +182,10 @@ Done:
   branch `main`, on purpose, by the owner's decision of 2026-12-07:
   [#46](https://github.com/vvalderrv/inventory-agent/issues/46). See
   decision 17 on the planning page.
+- Only collaborators can edit this wiki. The owner checked the
+  setting on 2026-12-07:
+  [#56](https://github.com/vvalderrv/inventory-agent/issues/56). An
+  agent cannot see this setting, only the owner can.
 
 In progress:
 
@@ -237,9 +241,6 @@ Next, in the suggested order:
 
 - Whether to add a CodeQL scan. See
   [#74](https://github.com/vvalderrv/inventory-agent/issues/74).
-
-- Check the wiki edit setting. See
-  [#56](https://github.com/vvalderrv/inventory-agent/issues/56).
 - When to install the DCO GitHub App. The owner said on 2026-12-03
   that it is not needed yet. See
   [#57](https://github.com/vvalderrv/inventory-agent/issues/57).
