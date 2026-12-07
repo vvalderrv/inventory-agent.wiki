@@ -372,7 +372,8 @@ The choices:
 1. The four Go hooks are left out: `go-fmt`, `go-mod-tidy`, `go-vet`
    and `golangci-lint`. The reusable workflow prepares Rust and
    Node.js only, not Go. "Build/Test" covers format, vet and lint.
-   `go mod tidy` is not covered:
+   `go mod tidy` was not covered when this was decided. Since
+   2026-12-07 the workflow of decision 14 covers it:
    [#83](https://github.com/vvalderrv/inventory-agent/issues/83).
 2. `gitlint` is left out for now. The reusable workflow runs a hook
    for commit messages only with the input `commit_range`, and the
@@ -481,6 +482,74 @@ What was checked:
 
 The low results are listed, each with the issue that tracks it, in
 [#90](https://github.com/vvalderrv/inventory-agent/issues/90).
+
+### 14. The Go module checks, and the audit finding `go.lockfile`
+
+Decided 2026-12-07, by the owner. Tracked in
+[#83](https://github.com/vvalderrv/inventory-agent/issues/83) and
+[#65](https://github.com/vvalderrv/inventory-agent/issues/65). The
+workflow is on `main` since 2026-12-07, from pull request
+[#92](https://github.com/vvalderrv/inventory-agent/pull/92), merge
+commit 70271bd.
+
+Three choices:
+
+1. This project has its own workflow, "Go Module Checks",
+   `.github/workflows/go-module-checks.yaml`. On every pull request
+   it runs `go mod tidy -diff`, then `go mod download`, then
+   `go mod verify`.
+2. No empty `go.sum` is added. The package hardening audit keeps its
+   finding `go.lockfile` until the first dependency arrives. Until
+   then the audit reports and does not fail (`audit_permit_fail`
+   stays `true`).
+3. The check "Go Module Checks" is not a required check for now.
+
+Reasons and what was checked, for choice 1:
+
+- The audit finding `go.ci` asks for the text `go mod verify` in a
+  workflow file of this repository. Source:
+  `skills/harden-packages/audit.py`, lines 427 to 435, in
+  `jordanconway/package-manager-hardening` at commit e8e3fe3.
+- The gap was real. Nothing in CI ran `go mod verify` or checked
+  `go mod tidy`: neither text is in `build-test.yaml` of
+  `lfreleng-actions/go-workflows` at 6197a51, or in the build, test
+  and audit actions it calls.
+- No action in the catalogue of `lfreleng-actions` does this. Its
+  repository `version-extract-action` runs `go mod download` and
+  `go mod verify` in a plain step.
+- `go mod tidy -diff` changes no file and "exits with a non-zero
+  code if the diff is not empty". `go mod verify` "does not download
+  content for modules not in the cache, and it does not use go.sum
+  files to verify module content", so the download runs before it.
+  While it downloads, "the go command compares each hash with the
+  corresponding line in the main module's go.sum file". Source:
+  https://go.dev/ref/mod
+- The check ran on pull request #92 and passed, and the audit then
+  reported `go.ci` as pass. Sources:
+  https://github.com/vvalderrv/inventory-agent/actions/runs/47845517029
+  and the report of run 47841802803.
+
+Reasons and what was checked, for choice 2:
+
+- The owner asked whether an empty `go.sum` is the industry standard
+  and best practice. It is allowed, and it is not the usual way.
+- "go.sum may be empty or absent if the module has no dependencies".
+  Source: https://go.dev/ref/mod , section "go.sum files".
+- Of five well-known Go projects without dependencies, four have no
+  `go.sum`: `google/uuid`, `BurntSushi/toml`, `gorilla/mux` and
+  `go-chi/chi`. One has an empty one: `spf13/pflag`. Source: the
+  GitHub API, read on 2026-12-07. A small sample.
+- `lfreleng-actions` keeps `audit_permit_fail: true` for all its
+  repositories. Source: `.github/workflows/package-hardening-audit.yaml`
+  in `lfreleng-actions/.github`.
+
+Reason for choice 3: required is what `lfreleng-actions` requires.
+The other checks run on every pull request and show their result.
+See decision 9. `lfreleng-actions` has no such check.
+
+Not proven: a failing run on GitHub, and the download and verify
+steps with a real dependency. The code has no dependency yet. The
+failing cases were tested on a developer machine with Go 1.27.4.
 
 ## Work items
 

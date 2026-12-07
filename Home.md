@@ -34,7 +34,7 @@ Done:
 
 - Planning is finished:
   [#34](https://github.com/vvalderrv/inventory-agent/issues/34).
-  Thirteen decisions are recorded on the planning page.
+  Fourteen decisions are recorded on the planning page.
 - The working rules are set:
   [#33](https://github.com/vvalderrv/inventory-agent/issues/33).
 - Every task found so far has an issue.
@@ -148,6 +148,15 @@ Done:
   nothing is published. Releases are tracked in
   [#7](https://github.com/vvalderrv/inventory-agent/issues/7), which
   also holds one to-do from this work.
+- The Go module files are checked on every pull request, since
+  2026-12-07:
+  [#83](https://github.com/vvalderrv/inventory-agent/issues/83), in
+  pull request
+  [#92](https://github.com/vvalderrv/inventory-agent/pull/92), merge
+  commit 70271bd. The workflow "Go Module Checks" fails when `go.mod`
+  or `go.sum` is not tidy, then downloads the dependencies and
+  verifies them. By the owner's decision it is not a required check
+  for now. See decision 14 on the planning page.
 
 In progress:
 
@@ -162,11 +171,19 @@ In progress:
   requests from forks are tracked in
   [#77](https://github.com/vvalderrv/inventory-agent/issues/77).
   The issue stays open as the index for the workflows still to do.
-- The package hardening audit reports and does not fail yet. It has
-  two findings left to bring to zero, `go.lockfile` and `go.ci`:
-  [#65](https://github.com/vvalderrv/inventory-agent/issues/65).
 - Every check and workflow this project needs has an issue. The
   index is a comment on #6, dated 2026-12-05. New issues: #65 to #74.
+
+Blocked:
+
+- [#65](https://github.com/vvalderrv/inventory-agent/issues/65): the
+  package hardening audit reports and does not fail yet. One finding
+  is left, `go.lockfile`. It asks for a file `go.sum`, and Go creates
+  that file only with the first dependency. By the owner's decision
+  of 2026-12-07 no empty file is added, see decision 14 on the
+  planning page. So this waits for the first dependency, which comes
+  with the agent or the server work. The to-do list for that moment
+  is in the last comment on #65.
 
 Good to know:
 
@@ -182,8 +199,8 @@ Good to know:
 Next, in the suggested order:
 
 1. The checks and workflows still to do, one at a time, asking the
-   owner before each: the two findings in #65. Then #83, #84, #85
-   and #87. Then #90, the Scorecard findings.
+   owner before each: #84, #85 and #87. Then #90, the Scorecard
+   findings.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
