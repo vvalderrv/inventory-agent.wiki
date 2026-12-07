@@ -166,6 +166,14 @@ Done:
   the two length rules, by the owner's decision: see decision 15 on
   the planning page. Not seen yet: a real Dependabot pull request
   with this check. The next one has to be looked at.
+- The linting workflow blocks outgoing network traffic, except for
+  an allow-list, since 2026-12-07:
+  [#85](https://github.com/vvalderrv/inventory-agent/issues/85), in
+  pull request
+  [#94](https://github.com/vvalderrv/inventory-agent/pull/94), merge
+  commit e20310d. Both of its jobs passed that way, from empty
+  caches. See decision 12, choice 4, on the planning page. A hook
+  that needs a new host fails the check until the host is added.
 
 In progress:
 
@@ -208,8 +216,7 @@ Good to know:
 Next, in the suggested order:
 
 1. The checks and workflows still to do, one at a time, asking the
-   owner before each: #85 and #87. Then #90, the Scorecard
-   findings.
+   owner before each: #87. Then #90, the Scorecard findings.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review

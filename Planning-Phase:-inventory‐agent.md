@@ -386,10 +386,20 @@ The choices:
 3. The workflow runs on pull requests only, as the caller in
    `lfreleng-actions/.github` does. Every change reaches `main`
    through a pull request.
-4. The network mode is `audit`, the default: it records where the
-   hooks connect and blocks nothing. `lfreleng-actions` keeps that
-   default. The move to `block`:
+4. The network mode was `audit` at first, the default: it records
+   where the hooks connect and blocks nothing. `lfreleng-actions`
+   keeps that default. Since 2026-12-07 the mode is `block`, from
+   pull request #94, merge commit e20310d:
    [#85](https://github.com/vvalderrv/inventory-agent/issues/85).
+   The hosts the hooks need were read from the record of a run and
+   compared with the allow-list of the reusable workflow. Both jobs
+   then passed in `block` mode, from empty caches:
+   https://github.com/vvalderrv/inventory-agent/actions/runs/47864936023
+   The standard: NIST SP 800-53 Rev. 5, control SC-7(5), "Deny
+   network communications traffic by default and allow network
+   communications traffic by exception", which "applies to inbound
+   and outbound network communications traffic". Source:
+   https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
 5. Two hooks get an argument in `.pre-commit-config.yaml`, so that
    they also work on a clean checkout: `check-added-large-files`
    with `--enforce-all`, and `check-merge-conflict` with
