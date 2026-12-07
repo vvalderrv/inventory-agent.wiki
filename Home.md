@@ -194,8 +194,8 @@ Done:
   every pull request, and the whole history once a week, on
   Tuesdays. Each run first tests itself with made-up keys. See
   decision 18 on the planning page. A manual run on `main` scanned
-  the whole history, 45 commits, and found no secret. It is not a
-  required check.
+  the whole history, 45 commits, and found no secret. It is a
+  required check since 2026-12-07, by the owner's decision.
 
 In progress:
 
@@ -204,7 +204,8 @@ In progress:
   `lfreleng-actions` requires are all on `main` since 2026-12-05,
   and their checks are required: `semantic-pull-request`,
   `sha-pinned-actions`, `package-hardening-audit`, `zizmor`, `aislop`
-  and `autolabeler`. Eight status checks are required on `main`. The
+  and `autolabeler`. Nine status checks are required on `main`: the
+  eight of those six workflows, and "Secret Scan". The
   list is in decision 9 on the planning page. The autolabeler runs
   on the `pull_request` trigger only, by the owner's decision. Pull
   requests from forks are tracked in

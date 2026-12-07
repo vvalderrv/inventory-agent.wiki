@@ -214,6 +214,16 @@ workflow and action its own code needs. The linting workflow of
 decision 12 is one example: `lfreleng-actions` does not require it,
 and this project runs it.
 
+Added on 2026-12-07, by the owner, in the owner's words: "we need to
+have required checks that lfreleng-actions has that's not all the
+checks we need. we also need checks that are specific to our code
+and run to ensure our code is high quality, bug free, and has the
+best security possible". So there are two groups of checks: the ones
+`lfreleng-actions` requires, which are required here too, and the
+ones this project adds for its own code. Whether a check of the
+second group is required is the owner's decision, check by check.
+The first one that is required is "Secret Scan", see decision 9.
+
 ### 9. Rules for the branch `main`
 
 Decided 2026-12-03. Tracked in
@@ -254,7 +264,7 @@ What is set here, in the ruleset "Base Protections" (id 28692159):
   reviews are dismissed on push. Review threads must be resolved.
 - Copilot reviews every push, and draft pull requests too. Checked on
   pull request #59: a review started by itself, with no request.
-- Eight status checks must pass, since 2026-12-05:
+- Nine status checks must pass. Eight since 2026-12-05:
   `Semantic Pull Request / Semantic Pull Request`,
   `Check SHA pinned actions / Audit action pins`,
   `Check SHA pinned actions / Validate Workflow Inputs`,
@@ -265,6 +275,11 @@ What is set here, in the ruleset "Base Protections" (id 28692159):
   owned by a user account cannot use organisation rulesets, so these
   are required status checks from workflows in this repository.
   They cover all six workflows `lfreleng-actions` requires.
+  The ninth, since 2026-12-07, is `Secret Scan`, this project's own
+  scan for secrets, see decision 18. `lfreleng-actions` has no such
+  check. The owner decided that it is required. Source for the list:
+  `gh api repos/vvalderrv/inventory-agent/rules/branches/main`, read
+  on 2026-12-07.
 - Nobody can bypass the rules.
 
 One difference, chosen by the owner: zero approvals are required, not
@@ -761,8 +776,11 @@ past any scanner of this kind.
 
 Not proven: a real pull request that adds a secret. The hook on the
 contributor's machine refuses to commit one. The self-test stands in
-for it. Not decided: whether the check "Secret Scan" becomes a
-required check. The owner decides.
+for it.
+
+Decided by the owner on 2026-12-07: the check "Secret Scan" is a
+required check on `main`. It was added to the ruleset the same day,
+see decision 9.
 
 ## Work items
 
