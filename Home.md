@@ -199,6 +199,23 @@ Done:
 
 In progress:
 
+- [#97](https://github.com/vvalderrv/inventory-agent/issues/97):
+  make "Build/Test" a required check. The issue records the owner's
+  decision of 2026-12-07: "Build/Test" has to pass before a merge.
+  Pull request
+  [#98](https://github.com/vvalderrv/inventory-agent/pull/98) is
+  open, from the branch `require-build-test`. It adds one job,
+  "Build/Test Result", that the ruleset can require. Still to do:
+  prove that the job passes and that it fails, change the ruleset
+  with the owner's yes, and update decision 9 on the planning page.
+  Until then "Build/Test" is not required.
+- Pull request #98 is stuck. Read on 2026-12-07 at 21:11 UTC: no
+  check has reported a result since it was opened at 19:23 UTC, and
+  the Copilot review ended with an error. The cause is not known.
+- [#99](https://github.com/vvalderrv/inventory-agent/issues/99):
+  adopt test-driven development, asked for by the owner on
+  2026-12-07. The issue lists what is known and what is to do. No
+  rule is written yet, and no decision is recorded yet.
 - [#6](https://github.com/vvalderrv/inventory-agent/issues/6): the
   index of every check and workflow. The six workflows that
   `lfreleng-actions` requires are all on `main` since 2026-12-05,
@@ -231,24 +248,29 @@ Good to know:
   fetch its toolchain (`go env -w GOTOOLCHAIN=auto`), and
   golangci-lint v2.13.0 or newer on the path.
 - The "Build/Test" checks run on a pull request, and again on every
-  push to `main`. GitHub does not require them, by the owner's
-  decision: `lfreleng-actions` does not require them either. See
-  decision 9 on the planning page. Wait for them to pass before
+  push to `main`. GitHub does not require them today. That was the
+  owner's decision of 2026-12-04: `lfreleng-actions` does not require
+  them either. See decision 9 on the planning page. This is being
+  changed in #97, see "In progress". Wait for them to pass before
   calling a pull request ready.
 
 Next, in the suggested order:
 
-1. The checks and workflows still to do, one at a time, asking the
+1. The work in progress: #97 and #99. For #97, first find out why
+   no check ran on pull request #98. #99 comes before the agent and
+   the server work: by its to-do list, each of those issues gets a
+   list of tests before any code is written.
+2. The checks and workflows still to do, one at a time, asking the
    owner before each: #90, the Scorecard findings. Then #96, checks
    that fail at random when the network guard of a runner cannot
    look up a host.
-2. The rules for `main` that are not set yet: the scans, with #6 and
+3. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
-3. The rest of the repository setup: #6, #37, and the review
-   follow-ups #47 and #48.
-4. The design choices, #8 to #12. Each needs research and a recorded
+4. The rest of the repository setup: #6, #7, #37, #63, and the
+   review follow-ups #47 and #48.
+5. The design choices, #8 to #12. Each needs research and a recorded
    decision.
-5. The agent work, #13 to #20, and the server work, #21 to #26.
+6. The agent work, #13 to #20, and the server work, #21 to #26.
 
 ## Waiting on the owner
 
