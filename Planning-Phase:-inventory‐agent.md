@@ -407,7 +407,8 @@ The choices:
 6. `gitleaks` is left out of this workflow. It scans what is staged,
    and a clean checkout has nothing staged. It still runs before
    each commit on the contributor's machine. GitHub secret scanning
-   and push protection are on. A scan for secrets in CI:
+   and push protection are on. Since 2026-12-07 a workflow of its
+   own scans for secrets in CI, see decision 18:
    [#87](https://github.com/vvalderrv/inventory-agent/issues/87).
 7. `no-commit-to-branch` is left out of this workflow. In a pull
    request run Git is not on a named branch, so the hook always
@@ -683,6 +684,86 @@ Reasons and what was checked:
 What the owner gives up: seeing a change to those rules before it
 applies here.
 
+### 18. The scan for secrets in CI
+
+Decided 2026-12-07, by the owner. Tracked in
+[#87](https://github.com/vvalderrv/inventory-agent/issues/87). On
+`main` since 2026-12-07, from pull request
+[#95](https://github.com/vvalderrv/inventory-agent/pull/95), merge
+commit 20fb124.
+
+Two choices:
+
+1. This project has its own workflow, "Secret Scan",
+   `.github/workflows/secret-scan.yaml`. It runs gitleaks itself, at
+   v8.30.0, the version of the hook. It does not use the official
+   gitleaks Action.
+2. It scans the commits of every pull request, and once a week the
+   whole history. A manual run scans the whole history too.
+
+The standard: OWASP Top 10 CI/CD Security Risks, CICD-SEC-6,
+"Insufficient Credential Hygiene": "Detect secrets pushed to and
+stored on code repositories. Use controls such as an IDE plugin to
+identify secrets used in the local changes, automatic scanning upon
+each code push, and periodical scans on the repository and its past
+commits." Source:
+https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-06-Insufficient-Credential-Hygiene
+The hook on the contributor's machine is the first of those three
+layers. This workflow adds the second and the third.
+
+Reasons and what was checked:
+
+- `lfreleng-actions` offers no workflow and no action that scans for
+  secrets. Sources: the workflow lists of its repositories
+  `security-workflows` and `generic-workflows`, and its catalogue.
+- gitleaks is under the MIT licence. The official Action,
+  `gitleaks/gitleaks-action`, is not under an open source licence:
+  its `LICENSE.txt` is an end-user licence agreement, and it needs a
+  licence key for repositories owned by an organisation account.
+  Sources: both repositories on GitHub.
+- The Go module proxy serves gitleaks v8.30.0 with the hash of the
+  commit pinned in `.pre-commit-config.yaml`, so `go install` builds
+  the code the hook uses. Source:
+  https://proxy.golang.org/github.com/zricethezav/gitleaks/v8/@v/v8.30.0.info
+
+The job guards itself, because tests showed that gitleaks alone can
+pass having checked nothing:
+
+- It reports "no leaks found" for a range of commits that does not
+  exist, and for an empty one. So the job checks the range with git.
+- By default it does not look at what a merge commit changed, and it
+  sees nothing of a file git takes for binary. So the scan passes
+  `-m` and `--text`.
+- It reads `.gitleaks.toml` and `.gitleaksignore` from the checkout,
+  and it honours a `gitleaks:allow` comment. So on a pull request
+  both files are taken from the base commit, and the comment is not
+  honoured. An exception for a false alarm works only once it is
+  merged to `main`.
+- A self-test in every run builds a throwaway repository with made-up
+  keys and fails unless gitleaks finds them.
+
+Four points were found by the Copilot review of pull request #95, in
+four rounds: the merge commits, the files git takes for binary, the
+settings read from the checkout, and a false failure for a pull
+request that only deletes files. Each was tested on a throwaway
+repository before it was changed.
+
+Proof: the run on the pull request,
+https://github.com/vvalderrv/inventory-agent/actions/runs/47889642046
+and a manual run on `main` that scanned the whole history, 45
+commits, and found no secret:
+https://github.com/vvalderrv/inventory-agent/actions/runs/47892864878
+
+What this scan cannot do: it is made to catch a mistake. gitleaks
+knows a fixed set of patterns, and its own rules skip some paths,
+such as lock files. Someone who hides a secret on purpose can get
+past any scanner of this kind.
+
+Not proven: a real pull request that adds a secret. The hook on the
+contributor's machine refuses to commit one. The self-test stands in
+for it. Not decided: whether the check "Secret Scan" becomes a
+required check. The owner decides.
+
 ## Work items
 
 Every task is an issue:
@@ -721,6 +802,9 @@ Found during the work on issue 71, the linting workflow:
 
 Found during the work on issue 69, the OpenSSF Scorecard:
 [#90](https://github.com/vvalderrv/inventory-agent/issues/90)
+
+Found during the work on issue 87, the scan for secrets:
+[#96](https://github.com/vvalderrv/inventory-agent/issues/96)
 
 From the review of pull request #41:
 [#43](https://github.com/vvalderrv/inventory-agent/issues/43),

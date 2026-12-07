@@ -34,7 +34,7 @@ Done:
 
 - Planning is finished:
   [#34](https://github.com/vvalderrv/inventory-agent/issues/34).
-  Seventeen decisions are recorded on the planning page.
+  Eighteen decisions are recorded on the planning page.
 - The working rules are set:
   [#33](https://github.com/vvalderrv/inventory-agent/issues/33).
 - Every task found so far has an issue.
@@ -186,6 +186,16 @@ Done:
   setting on 2026-12-07:
   [#56](https://github.com/vvalderrv/inventory-agent/issues/56). An
   agent cannot see this setting, only the owner can.
+- Commits are scanned for secrets in CI, since 2026-12-07:
+  [#87](https://github.com/vvalderrv/inventory-agent/issues/87), in
+  pull request
+  [#95](https://github.com/vvalderrv/inventory-agent/pull/95), merge
+  commit 20fb124. The workflow "Secret Scan" scans the commits of
+  every pull request, and the whole history once a week, on
+  Tuesdays. Each run first tests itself with made-up keys. See
+  decision 18 on the planning page. A manual run on `main` scanned
+  the whole history, 45 commits, and found no secret. It is not a
+  required check.
 
 In progress:
 
@@ -228,7 +238,9 @@ Good to know:
 Next, in the suggested order:
 
 1. The checks and workflows still to do, one at a time, asking the
-   owner before each: #87. Then #90, the Scorecard findings.
+   owner before each: #90, the Scorecard findings. Then #96, checks
+   that fail at random when the network guard of a runner cannot
+   look up a host.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
