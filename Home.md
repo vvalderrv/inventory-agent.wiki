@@ -34,7 +34,7 @@ Done:
 
 - Planning is finished:
   [#34](https://github.com/vvalderrv/inventory-agent/issues/34).
-  Fifteen decisions are recorded on the planning page.
+  Sixteen decisions are recorded on the planning page.
 - The working rules are set:
   [#33](https://github.com/vvalderrv/inventory-agent/issues/33).
 - Every task found so far has an issue.
@@ -174,6 +174,10 @@ Done:
   commit e20310d. Both of its jobs passed that way, from empty
   caches. See decision 12, choice 4, on the planning page. A hook
   that needs a new host fails the check until the host is added.
+- The two exceptions to the body length rule in `.gitlint` stay as
+  they are, by the owner's decision of 2026-12-07:
+  [#49](https://github.com/vvalderrv/inventory-agent/issues/49). See
+  decision 16 on the planning page.
 
 In progress:
 
@@ -220,7 +224,7 @@ Next, in the suggested order:
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
-   follow-ups #46, #47, #48 and #49.
+   follow-ups #46, #47 and #48.
 4. The design choices, #8 to #12. Each needs research and a recorded
    decision.
 5. The agent work, #13 to #20, and the server work, #21 to #26.

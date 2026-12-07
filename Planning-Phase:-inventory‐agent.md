@@ -623,6 +623,34 @@ checks that each commit has a sign-off line. It does not check that
 the line names the author, as the DCO app does:
 [#57](https://github.com/vvalderrv/inventory-agent/issues/57).
 
+### 16. The commit body length exceptions stay as they are
+
+Decided 2026-12-07, by the owner. Tracked in
+[#49](https://github.com/vvalderrv/inventory-agent/issues/49).
+
+`.gitlint` has two exceptions to the limit of 72 characters for a
+body line. Both stay, and no tighter rule is written:
+
+- `[ignore-by-body]`: when one sign-off or co-author line is longer
+  than 72 characters, the body length rule is off for that whole
+  commit.
+- `[ignore-body-lines]`: a body line that holds a URL is left out of
+  the checks.
+
+Reasons and what was checked:
+
+- Both rules are the same as in the `.gitlint` that
+  `lfreleng-actions` keeps as its canonical copy. Source: `.gitlint`
+  in `lfreleng-actions/actions-template`, read on 2026-12-07.
+- The review of pull request #41 raised this as finding QUAL-01. It
+  found no security problem and called it low priority. The worst
+  case is a body line that is too long.
+- How the two rules behave was checked on 2026-12-03 in the gitlint
+  source at the pinned commit. Source:
+  https://github.com/jorisroovers/gitlint/blob/acc9d9de6369b76d22cb4167029d2035e8730b98/gitlint-core/gitlint/rules.py#L394-L451
+- A tighter rule needs a custom gitlint rule in code, with tests,
+  that has to be maintained.
+
 ## Work items
 
 Every task is an issue:
