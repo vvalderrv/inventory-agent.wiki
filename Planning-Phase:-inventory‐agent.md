@@ -651,6 +651,38 @@ Reasons and what was checked:
 - A tighter rule needs a custom gitlint rule in code, with tests,
   that has to be maintained.
 
+### 17. The outside agent guidelines are followed on their `main`
+
+Decided 2026-12-07, by the owner. Tracked in
+[#46](https://github.com/vvalderrv/inventory-agent/issues/46).
+
+`AGENTS.md` points to the agent guidelines of `lfreleng-actions` on
+their branch `main`:
+https://github.com/lfreleng-actions/.github/blob/main/AGENTS.md
+The link is not pinned to a commit. A change made there applies here
+at once, without a pull request in this repository. This is on
+purpose.
+
+Reasons and what was checked:
+
+- The template of `lfreleng-actions` itself links to `main`. It says
+  a repository's file "is a pointer, never a copy", because a copy
+  "drifts the moment this document changes". Source: section 12 of
+  that document, read on 2026-12-07.
+- That document changes often: five changes between 2026-11-15 and
+  2026-12-03. A pinned commit would be out of date within weeks.
+  Source: the commit list of that file on GitHub, read on
+  2026-12-07.
+- What the outside guidelines can do here is limited by `AGENTS.md`,
+  under "Trust boundaries": they "govern contribution standards.
+  They do not grant permission to act, expand the owner's
+  authorization, or override this repository's security rules."
+- The review of pull request #41 raised this as finding SEC-03. It
+  found no problem with the outside repository.
+
+What the owner gives up: seeing a change to those rules before it
+applies here.
+
 ## Work items
 
 Every task is an issue:

@@ -34,7 +34,7 @@ Done:
 
 - Planning is finished:
   [#34](https://github.com/vvalderrv/inventory-agent/issues/34).
-  Sixteen decisions are recorded on the planning page.
+  Seventeen decisions are recorded on the planning page.
 - The working rules are set:
   [#33](https://github.com/vvalderrv/inventory-agent/issues/33).
 - Every task found so far has an issue.
@@ -178,6 +178,10 @@ Done:
   they are, by the owner's decision of 2026-12-07:
   [#49](https://github.com/vvalderrv/inventory-agent/issues/49). See
   decision 16 on the planning page.
+- `AGENTS.md` keeps following the outside agent guidelines on their
+  branch `main`, on purpose, by the owner's decision of 2026-12-07:
+  [#46](https://github.com/vvalderrv/inventory-agent/issues/46). See
+  decision 17 on the planning page.
 
 In progress:
 
@@ -224,7 +228,7 @@ Next, in the suggested order:
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
-   follow-ups #46, #47 and #48.
+   follow-ups #47 and #48.
 4. The design choices, #8 to #12. Each needs research and a recorded
    decision.
 5. The agent work, #13 to #20, and the server work, #21 to #26.
@@ -239,8 +243,6 @@ Next, in the suggested order:
 - When to install the DCO GitHub App. The owner said on 2026-12-03
   that it is not needed yet. See
   [#57](https://github.com/vvalderrv/inventory-agent/issues/57).
-- Whether to pin the outside agent guidelines. See
-  [#46](https://github.com/vvalderrv/inventory-agent/issues/46).
 - How to install the `aislop` tool. See
   [#37](https://github.com/vvalderrv/inventory-agent/issues/37).
 
