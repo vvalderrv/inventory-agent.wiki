@@ -213,7 +213,7 @@ In progress:
   with the owner's yes, and update decision 9 on the planning page.
   Until then "Build/Test" is not required.
 - Pull request #98 is stuck. Read on 2026-12-07 at 21:20 UTC: no
-  workflow run was created for it, so no check has reported a result
+  project workflow ran for it, so no check has reported a result
   since it was opened at 19:23 UTC. The only run is the Copilot
   review, run 47900339014. It is still queued, and the review itself
   ended with an error at 20:46 UTC. The cause is not known. Nothing
