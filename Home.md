@@ -34,7 +34,7 @@ Done:
 
 - Planning is finished:
   [#34](https://github.com/vvalderrv/inventory-agent/issues/34).
-  Fourteen decisions are recorded on the planning page.
+  Fifteen decisions are recorded on the planning page.
 - The working rules are set:
   [#33](https://github.com/vvalderrv/inventory-agent/issues/33).
 - Every task found so far has an issue.
@@ -157,6 +157,15 @@ Done:
   or `go.sum` is not tidy, then downloads the dependencies and
   verifies them. By the owner's decision it is not a required check
   for now. See decision 14 on the planning page.
+- The commit message rules are checked in CI, since 2026-12-07:
+  [#84](https://github.com/vvalderrv/inventory-agent/issues/84), in
+  pull request
+  [#93](https://github.com/vvalderrv/inventory-agent/pull/93), merge
+  commit 5ea5798. The check "Linting" runs gitlint once for each
+  commit of a pull request. Commits by `dependabot[bot]` are free of
+  the two length rules, by the owner's decision: see decision 15 on
+  the planning page. Not seen yet: a real Dependabot pull request
+  with this check. The next one has to be looked at.
 
 In progress:
 
@@ -199,7 +208,7 @@ Good to know:
 Next, in the suggested order:
 
 1. The checks and workflows still to do, one at a time, asking the
-   owner before each: #84, #85 and #87. Then #90, the Scorecard
+   owner before each: #85 and #87. Then #90, the Scorecard
    findings.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.

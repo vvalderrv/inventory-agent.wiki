@@ -375,11 +375,13 @@ The choices:
    `go mod tidy` was not covered when this was decided. Since
    2026-12-07 the workflow of decision 14 covers it:
    [#83](https://github.com/vvalderrv/inventory-agent/issues/83).
-2. `gitlint` is left out for now. The reusable workflow runs a hook
+2. `gitlint` was left out when this was decided. The reusable
+   workflow runs a hook
    for commit messages only with the input `commit_range`, and the
    caller in `lfreleng-actions/.github` does not set it. gitlint in
    CI would also judge Dependabot's commits: the commit of pull
    request #80 has a subject of 61 characters, over the limit of 50.
+   Since 2026-12-07 gitlint runs in this workflow, see decision 15:
    [#84](https://github.com/vvalderrv/inventory-agent/issues/84).
 3. The workflow runs on pull requests only, as the caller in
    `lfreleng-actions/.github` does. Every change reaches `main`
@@ -550,6 +552,66 @@ See decision 9. `lfreleng-actions` has no such check.
 Not proven: a failing run on GitHub, and the download and verify
 steps with a real dependency. The code has no dependency yet. The
 failing cases were tested on a developer machine with Go 1.27.4.
+
+### 15. Commit messages in CI, and the exception for Dependabot
+
+Decided 2026-12-07, by the owner. Tracked in
+[#84](https://github.com/vvalderrv/inventory-agent/issues/84). On
+`main` since 2026-12-07, from pull request
+[#93](https://github.com/vvalderrv/inventory-agent/pull/93), merge
+commit 5ea5798.
+
+Two choices:
+
+1. gitlint runs in the workflow "Linting", once for each commit of a
+   pull request. The workflow passes the commits of the pull request
+   as the input `commit_range`.
+2. For a commit whose author name is exactly `dependabot[bot]`,
+   gitlint skips two rules: the title length (T1) and the body line
+   length (B1). Every other rule stays: the type, the capital
+   letters and the sign-off. The rule is in `.gitlint`.
+
+Reasons and what was checked:
+
+- With a range, the linting action runs the hooks for commit
+  messages "once per commit in the range", and it gives gitlint the
+  identity of each commit's author. Source: the README of
+  `lfreleng-actions/standalone-linting-action` at commit 0a60cf5,
+  "Commit messages".
+- Dependabot writes its own messages. Its commit for pull request
+  #80 has a subject of 61 characters, over the limit of 50. Without
+  an exception every such pull request would fail the check.
+- The rule is gitlint's own `ignore-by-author-name`. Its
+  documentation gives Dependabot as the example, and gitlint's own
+  repository uses it for Dependabot. Sources: `docs/configuration.md`
+  and `.gitlint` in `jorisroovers/gitlint` at commit acc9d9d.
+- The owner asked whether this is the industry standard and best
+  practice. No written standard for commits by bots was found. The
+  rule is in common use: GitHub code search finds 202 `.gitlint`
+  files that use it for Dependabot, read on 2026-12-07. Five were
+  read: `cloud-hypervisor/cloud-hypervisor`,
+  `tektoncd/pipelines-as-code`,
+  `nutanix-cloud-native/cluster-api-runtime-extensions-nutanix`,
+  `canonical/fpgad` and `konflux-ci/konflux-test`. All five skip
+  every rule for Dependabot. This project skips two.
+- `lfreleng-actions` has no such rule, and it does not run gitlint in
+  CI through the linting workflow.
+- gitlint ran in CI on pull request #93: "Commit messages to check:
+  1", then "gitlint ... Passed". Source:
+  https://github.com/vvalderrv/inventory-agent/actions/runs/47858140466
+
+Known weak spot: an author name can be set by anyone. A commit that
+borrows the name `dependabot[bot]` escapes the two length rules, and
+no other rule.
+
+Not proven: a failing commit message on GitHub, and a real Dependabot
+pull request with gitlint in CI. Both cases were tested on a
+developer machine with gitlint 0.19.1, in hook mode.
+
+Not changed: the check "Linting" stays not required. gitlint in CI
+checks that each commit has a sign-off line. It does not check that
+the line names the author, as the DCO app does:
+[#57](https://github.com/vvalderrv/inventory-agent/issues/57).
 
 ## Work items
 
