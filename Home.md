@@ -28,7 +28,7 @@ are the record.
 
 ## Current status
 
-Last updated: 2026-12-06.
+Last updated: 2026-12-07.
 
 Done:
 
@@ -137,18 +137,20 @@ Done:
   run passed and reported a first score: 5.6 of 10. The low results
   are listed, each with the issue that tracks it, in
   [#90](https://github.com/vvalderrv/inventory-agent/issues/90).
+- A draft of the next release notes is kept up to date, since
+  2026-12-07:
+  [#72](https://github.com/vvalderrv/inventory-agent/issues/72), in
+  pull request
+  [#91](https://github.com/vvalderrv/inventory-agent/pull/91), merge
+  commit 8349231. The workflow "Release Drafter" runs on every push
+  to `main`. Its first run passed and made a draft release that
+  lists the 15 merged pull requests. A draft is not a release:
+  nothing is published. Releases are tracked in
+  [#7](https://github.com/vvalderrv/inventory-agent/issues/7), which
+  also holds one to-do from this work.
 
 In progress:
 
-- [#72](https://github.com/vvalderrv/inventory-agent/issues/72): keep
-  a draft of the next release notes up to date. Pull request
-  [#91](https://github.com/vvalderrv/inventory-agent/pull/91) is
-  open, head commit 018800f. It is ready: all checks pass, both
-  Copilot findings are answered and resolved, and the latest Copilot
-  review has no open issues. It waits for the owner to review and
-  merge it. The workflow runs on `main` only, so it is not proven
-  yet: the first run after the merge has to be checked step by step.
-  The list of what to check is in the last comment on #72.
 - [#6](https://github.com/vvalderrv/inventory-agent/issues/6): the
   index of every check and workflow. The six workflows that
   `lfreleng-actions` requires are all on `main` since 2026-12-05,
@@ -179,12 +181,9 @@ Good to know:
 
 Next, in the suggested order:
 
-1. Finish #72 after the owner merges pull request #91: check the
-   first "Release Drafter" run on `main` step by step, and that a
-   draft release lists the merged pull requests. Then close #72.
-   Then the checks and workflows still to do, one at a time, asking
-   the owner before each: the two findings in #65. Then #83, #84,
-   #85 and #87. Then #90, the Scorecard findings.
+1. The checks and workflows still to do, one at a time, asking the
+   owner before each: the two findings in #65. Then #83, #84, #85
+   and #87. Then #90, the Scorecard findings.
 2. The rules for `main` that are not set yet: the scans, with #6 and
    #37, and the `DCO` check, #57, which is deferred.
 3. The rest of the repository setup: #6, #37, and the review
@@ -195,8 +194,6 @@ Next, in the suggested order:
 
 ## Waiting on the owner
 
-- Review and merge pull request
-  [#91](https://github.com/vvalderrv/inventory-agent/pull/91).
 - Whether to add a CodeQL scan. See
   [#74](https://github.com/vvalderrv/inventory-agent/issues/74).
 
